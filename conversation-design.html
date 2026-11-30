@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Voice Agent Conversation Design | Seth Dresbeck</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;650;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root{--bg:#f6f6f3;--card:#fff;--ink:#15171c;--muted:#5d626c;--line:#e3e3de;--accent:#0d6f66;--soft:rgba(13,111,102,.08);--warn:#b4542a;--warnsoft:rgba(180,84,42,.09);--chip:#eef0ec;
+--display:"Schibsted Grotesk",Arial,sans-serif;--body:"Inter",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1113;--card:#16191c;--ink:#eceef0;--muted:#a2a8b1;--line:#262a2f;--accent:#5cc8bb;--soft:rgba(92,200,187,.1);--warn:#e8956b;--warnsoft:rgba(232,149,107,.12);--chip:#1d2125}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.65 var(--body);padding:0 16px}
+.wrap{max-width:980px;margin:0 auto;padding:56px 0 80px}
+a{color:var(--accent)}
+.k{font:600 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+h1{font:700 clamp(30px,5vw,44px)/1.05 var(--display);letter-spacing:-.02em;margin:10px 0 14px}
+h2{font:650 22px/1.2 var(--display);margin:56px 0 12px}
+p{color:var(--muted);max-width:68ch;margin:0 0 12px}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:26px 0}
+.nums div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+.nums b{display:block;font:700 26px/1 var(--display);color:var(--accent)}.nums span{font-size:13px;color:var(--muted)}
+figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;overflow-x:auto}
+figure svg{display:block;min-width:860px;width:100%;height:auto}
+figcaption{font-size:13.5px;color:var(--muted);margin-top:10px}
+svg text{font-family:var(--mono);font-size:11.5px;fill:var(--ink)}svg .s{font-size:9.8px;fill:var(--muted)}
+svg .n{fill:var(--chip);stroke:var(--line)}svg .g{fill:var(--soft);stroke:var(--accent)}svg .w{fill:var(--warnsoft);stroke:var(--warn)}
+svg .e{stroke:var(--muted);stroke-width:1.3;fill:none}svg .l{font-size:9.8px;fill:var(--accent)}svg .lw{font-size:9.8px;fill:var(--warn)}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:10px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+.card h3{font:650 16px/1.3 var(--display);margin:0 0 6px}.card p{font-size:14.5px;margin:0}
+.dialog{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 18px}
+.t{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.t:last-child{border-bottom:0}.t b{font:600 12px var(--mono);color:var(--accent);padding-top:2px}.t.c b{color:var(--muted)}
+.t .note{display:block;font:500 11.5px var(--mono);color:var(--warn);margin-top:4px}
+.fine{font:400 12px var(--mono);color:var(--muted);margin-top:10px}
+@media (max-width:700px){.nums{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.t{grid-template-columns:1fr;gap:2px}}
+</style></head><body><div class="wrap">
+<p style="margin:0 0 18px"><a href="./">&larr; Back to portfolio</a></p>
+<div class="k">Conversation design · Voice and SMS</div>
+<h1>Designing an AI voice agent people would stay on the phone with</h1>
+<p>A real estate company relied on one person calling every new lead by hand, so leads waited hours and went cold. I designed and built voice and SMS agents that call every new lead within a minute, qualify them, book the appointment, and escalate to a person when the conversation needs one. The hard part was not the logic. It was making a stranger feel comfortable talking to it.</p>
+<div class="nums"><div><b>&lt;1 min</b><span>form to first call</span></div><div><b>100+</b><span>inbound calls a month</span></div><div><b>5%</b><span>of callers flagged it as AI</span></div><div><b>23%</b><span>lower cost per lead than benchmark</span></div></div>
+
+<h2>The conversation flow</h2>
+<p>Every call follows one happy path, with planned branches for the moments where real conversations go sideways.</p>
+<figure>
+<svg viewBox="0 0 880 470" role="img" aria-label="Voice agent conversation flow with happy path, recovery, escalation, and follow up branches">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="currentColor" style="color:var(--muted)"/></marker></defs>
+<!-- row 1 -->
+<rect class="n" x="10" y="20" width="130" height="50" rx="7"/><text x="75" y="42" text-anchor="middle">New lead</text><text class="s" x="75" y="58" text-anchor="middle">ad form submitted</text>
+<rect class="g" x="170" y="20" width="130" height="50" rx="7"/><text x="235" y="42" text-anchor="middle">Call placed</text><text class="s" x="235" y="58" text-anchor="middle">within 1 minute</text>
+<rect class="g" x="330" y="20" width="150" height="50" rx="7"/><text x="405" y="42" text-anchor="middle">Greet + reason</text><text class="s" x="405" y="58" text-anchor="middle">short, warm, local</text>
+<rect class="g" x="510" y="20" width="150" height="50" rx="7"/><text x="585" y="42" text-anchor="middle">Qualify</text><text class="s" x="585" y="58" text-anchor="middle">one question at a time</text>
+<rect class="g" x="690" y="20" width="170" height="50" rx="7"/><text x="775" y="42" text-anchor="middle">Book appointment</text><text class="s" x="775" y="58" text-anchor="middle">tool call to calendar</text>
+<path class="e" d="M140 45H168" marker-end="url(#a)"/><path class="e" d="M300 45H328" marker-end="url(#a)"/><path class="e" d="M480 45H508" marker-end="url(#a)"/><path class="e" d="M660 45H688" marker-end="url(#a)"/>
+<rect class="g" x="690" y="110" width="170" height="50" rx="7"/><text x="775" y="132" text-anchor="middle">Confirm by text</text><text class="s" x="775" y="148" text-anchor="middle">time, address, contact</text>
+<path class="e" d="M775 70V108" marker-end="url(#a)"/>
+<rect class="g" x="690" y="200" width="170" height="50" rx="7"/><text x="775" y="222" text-anchor="middle">Log to CRM</text><text class="s" x="775" y="238" text-anchor="middle">transcript, summary, status</text>
+<path class="e" d="M775 160V198" marker-end="url(#a)"/>
+<!-- no answer branch -->
+<text class="lw" x="245" y="96">no answer</text>
+<path class="e" d="M235 70V128" marker-end="url(#a)"/>
+<rect class="w" x="160" y="130" width="150" height="50" rx="7"/><text x="235" y="152" text-anchor="middle">Voicemail</text><text class="s" x="235" y="168" text-anchor="middle">brief message, no pitch</text>
+<path class="e" d="M235 180V218" marker-end="url(#a)"/>
+<rect class="w" x="160" y="220" width="150" height="50" rx="7"/><text x="235" y="242" text-anchor="middle">SMS + email</text><text class="s" x="235" y="258" text-anchor="middle">follow up, reply to book</text>
+<path class="e" d="M235 270V308" marker-end="url(#a)"/>
+<rect class="w" x="160" y="310" width="150" height="50" rx="7"/><text x="235" y="332" text-anchor="middle">Retry calls</text><text class="s" x="235" y="348" text-anchor="middle">over several days</text>
+<!-- recovery -->
+<text class="lw" x="568" y="100">unclear answer</text>
+<path class="e" d="M560 70V128" marker-end="url(#a)"/>
+<rect class="w" x="470" y="130" width="180" height="50" rx="7"/><text x="560" y="152" text-anchor="middle">Clarify once</text><text class="s" x="560" y="168" text-anchor="middle">rephrase, simpler words</text>
+<path class="e" d="M560 180V218" marker-end="url(#a)"/>
+<rect class="w" x="470" y="220" width="180" height="50" rx="7"/><text x="560" y="242" text-anchor="middle">Still unclear</text><text class="s" x="560" y="258" text-anchor="middle">offer text or a person</text>
+<!-- not ready -->
+<text class="lw" x="345" y="262">not ready yet</text>
+<path class="e" d="M520 70 C470 140 430 220 420 308" marker-end="url(#a)"/>
+<rect class="w" x="340" y="310" width="160" height="50" rx="7"/><text x="420" y="332" text-anchor="middle">Nurture</text><text class="s" x="420" y="348" text-anchor="middle">tag, follow up later</text>
+<!-- escalation -->
+<path class="e" d="M560 270V398" marker-end="url(#a)"/>
+<text class="lw" x="575" y="330">asks for a person,</text><text class="lw" x="575" y="344">upset, or complex</text>
+<rect class="w" x="470" y="400" width="180" height="50" rx="7"/><text x="560" y="422" text-anchor="middle">Escalate</text><text class="s" x="560" y="438" text-anchor="middle">transfer to the team</text>
+<path class="e" d="M650 425H773V252" marker-end="url(#a)"/>
+<!-- interruption -->
+<rect class="n" x="10" y="400" width="330" height="50" rx="7"/><text x="175" y="422" text-anchor="middle">At any point: caller interrupts</text><text class="s" x="175" y="438" text-anchor="middle">agent stops talking, yields the turn, answers, then resumes</text>
+</svg>
+<figcaption>Simplified flow of the outbound agent. Every branch ends with the outcome written back to the CRM.</figcaption>
+<div class="legend"><span><i style="background:var(--soft);border:1px solid var(--accent)"></i>Happy path</span><span><i style="background:var(--warnsoft);border:1px solid var(--warn)"></i>Recovery, follow up, and escalation</span></div>
+</figure>
+
+<h2>Design decisions</h2>
+<div class="grid">
+<div class="card"><h3>Speed is part of the experience</h3><p>The old process called people back hours later. Calling within a minute reaches people while they still remember filling out the form, so the call feels expected instead of cold.</p></div>
+<div class="card"><h3>Short turns, one question at a time</h3><p>Early versions gave long, scripted answers and people got guarded. I cut responses to short, natural sentences and asked one thing at a time.</p></div>
+<div class="card"><h3>Let people interrupt</h3><p>Talking over a caller is the fastest way to sound like a bot. I tuned turn taking and interruption handling so the agent stops, listens, and picks the thread back up.</p></div>
+<div class="card"><h3>Know when to hand off</h3><p>Some conversations need a person. The agent escalates when someone asks for one, gets frustrated, or raises something outside its scope, and passes along the context so nobody starts over.</p></div>
+<div class="card"><h3>Sound local</h3><p>Mispronounced street and town names broke trust instantly. I added pronunciation fixes for the local area.</p></div>
+<div class="card"><h3>Every outcome is recorded</h3><p>Booked, nurture, or escalated, the agent writes the transcript, summary, and status to the CRM through tool calls, so the team never re-asks a question.</p></div>
+</div>
+
+<h2>Sample dialog</h2>
+<p>A representative happy path with one recovery moment.</p>
+<div class="dialog">
+<div class="t"><b>Agent</b><div>Hi, is this Dana? This is Sam with Simple Sell. You just asked about an offer on your house on Maple, so I wanted to reach out while I had you. Is now an okay time?</div></div>
+<div class="t c"><b>Caller</b><div>Uh, yeah, I guess. That was fast.</div></div>
+<div class="t"><b>Agent</b><div>We try to be. I'll keep it quick. What has you thinking about selling?</div></div>
+<div class="t c"><b>Caller</b><div>It was my mom's place and it needs a lot of work, and I just, I don't...</div></div>
+<div class="t"><b>Agent</b><div>That's a lot to take on. Take your time.<span class="note">caller trailed off: agent slows down instead of jumping to the next question</span></div></div>
+<div class="t c"><b>Caller</b><div>I just don't have the time to fix it up.</div></div>
+<div class="t"><b>Agent</b><div>Got it. And roughly when would you want to be done with it?</div></div>
+<div class="t c"><b>Caller</b><div>Sooner's better. Couple months?</div></div>
+<div class="t"><b>Agent</b><div>That works. The next step is a quick walkthrough so we can give you a real number. I have Thursday at 10 or Friday at 2. Which is easier?</div></div>
+<div class="t c"><b>Caller</b><div>Friday.</div></div>
+<div class="t"><b>Agent</b><div>Perfect, you're set for Friday at 2. I'll text you the details now.<span class="note">tool call: book appointment, send SMS confirmation, write summary to CRM</span></div></div>
+</div>
+<p class="fine">Sample dialog written for this portfolio to show the design. Names and details are illustrative, not a real caller.</p>
+</div></body></html>
