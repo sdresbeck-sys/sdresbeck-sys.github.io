@@ -20,6 +20,44 @@ window.PROJECTS = [
     extra: { text: "Read the full conversation design, with the call flow and a sample dialog", href: "conversation-design.html" }
   },
   {
+    slug: "cloudhands",
+    title: "Leading AI at MyFamilyStory",
+    short: "Founding team member and the only AI specialist at a venture backed startup.",
+    stat: ["16", "AI products in production"],
+    company: "Cloudhands (MyFamilyStory)",
+    role: "AI Workflow Designer, founding team",
+    year: "2026 to now",
+    tools: "Claude Code, Claude, Gemini, ElevenLabs, Kling, Seedance, Nano Banana, MCP, PostgreSQL",
+    challenge: [
+      "Cloudhands builds MyFamilyStory, a consumer app that turns old family photos and records into restored portraits, narrated videos, historical scenes, custom voices, and live conversations. As a small venture backed team, it needed one person to own how all of that AI works and how it feels to use."
+    ],
+    approach: [
+      "I joined as a founding team member and I'm the company's AI specialist, reporting to the CTO. I own the architecture, model choice, prompts, and quality for all 16 AI products, and I build every day in Claude Code with APIs, webhooks, and MCPs.",
+      "I'm the final quality gate before a workflow goes live. I rewrite prompts, tune models, remove hallucinations and edge case failures, and shape the UX copy, tone, pacing, and emotional arc so results feel personal, not generated.",
+      "I also write the agent skills and instruction files our coding agents follow, document tuning decisions, and train the people who use what I build. The case studies that follow are a few of those workflows."
+    ],
+    results: [["16", "AI products in production"], ["2,700+", "automated tests on every release"], ["40+", "models benchmarked"], ["96", "custom voices built"]]
+  },
+  {
+    slug: "deal-source",
+    title: "AI video ads and ad automation",
+    short: "AI generated video ads and the lead automations behind them, for a real estate ad agency.",
+    stat: ["#1", "performing ad at the agency"],
+    company: "Deal Source",
+    role: "Creative Strategist and Automation Specialist",
+    year: "2025 to 2026",
+    tools: "Seedance, Kling, Nano Banana, Higgsfield, DaVinci Resolve, GoHighLevel, Meta Ads, Google Ads, GA4",
+    challenge: [
+      "Deal Source runs YouTube and Meta ads for real estate investors, with about $9.5M in client ad spend. Clients needed fresh video creative quickly, and the leads those ads produced needed to reach the right follow up without anyone moving them by hand."
+    ],
+    approach: [
+      "I wrote the scripts, hooks, and dialogue, then directed AI generated video from the first frame to the final edit in DaVinci Resolve, keeping characters consistent across multi clip ads. I built the prompt library and brand style guide so the team could make on brand creative faster.",
+      "I ran Meta, Google, and YouTube campaigns with accountability for cost per acquisition, testing hooks, copy, and landing pages and reporting in GA4.",
+      "On the automation side, I built GoHighLevel sub accounts, triggers, pipelines, funnels, and nurture sequences connected to the ad platforms through APIs and webhooks, and scoped each build directly with clients."
+    ],
+    results: [["#1", "performing ad at the agency, booking calls right after launch"], ["$9.5M", "in client ad spend across the agency"], ["3", "ad platforms run: Meta, Google, and YouTube"]]
+  },
+  {
     slug: "narrated-video",
     title: "Faster, cheaper narrated video",
     short: "A five model video pipeline, rebuilt to cut wait time by almost two thirds.",
