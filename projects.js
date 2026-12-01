@@ -36,7 +36,7 @@ window.PROJECTS = [
       "I'm the final quality gate before a workflow goes live. I rewrite prompts, tune models, remove hallucinations and edge case failures, and shape the UX copy, tone, pacing, and emotional arc so results feel personal, not generated.",
       "I also write the agent skills and instruction files our coding agents follow, document tuning decisions, and train the people who use what I build. The case studies that follow are a few of those workflows."
     ],
-    results: [["16", "AI products in production"], ["2,700+", "automated tests on every release"], ["40+", "models benchmarked"], ["96", "custom voices built"]]
+    results: [["16", "AI products in production"], ["2,700+", "automated tests on every release"], ["40+", "models benchmarked"]]
   },
   {
     slug: "deal-source",
@@ -127,6 +127,6 @@ window.PROJECTS = [
       "I benchmark candidate models on real inputs for quality, speed, failure rate, and cost before we use any of them. Every release runs thousands of automated tests and a full rehearsal copy of the product with stand in AI services and injected failures.",
       "I built a cost report that reads each product's models from the code and joins live prices. I also built a 96 voice library after benchmarking 7 voice engines, with final picks made by blind listening."
     ],
-    results: [["2,700+", "automated tests on every release"], ["40+", "models benchmarked"], ["2", "products found losing money on every use"], ["96", "custom voices in one release"]]
+    results: [["2,700+", "automated tests on every release"], ["40+", "models benchmarked"], ["2", "products found losing money on every use"]]
   }
 ];
