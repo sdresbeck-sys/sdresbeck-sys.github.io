@@ -16,24 +16,24 @@
   <div class="wrap">
     <a class="name" href="./">Seth Dresbeck</a>
     <ul>
-      <li><a href="./#work">Work</a></li>
-      <li><a href="./#about">About</a></li>
+      <li><a href="./#experience">Experience</a></li>
+      <li><a href="./#projects">Projects</a></li>
+      <li><a href="./#skills">Skills</a></li>
       <li><a href="Seth_Dresbeck_Resume.pdf" target="_blank" rel="noopener">Resume</a></li>
-      <li><a href="./#contact">Contact</a></li>
-    </ul>
+          </ul>
   </div>
 </header>
 <main id="case"></main>
 <footer class="contact" id="contact">
   <div class="wrap">
-    <h2>Have AI work that needs to ship?</h2>
+    <h2>Open to AI automation and workflow roles.</h2>
     <a class="mail" href="mailto:sdresbeck@gmail.com">sdresbeck@gmail.com</a>
     <div class="links">
       <a href="https://www.linkedin.com/in/seth-dresbeck/" target="_blank" rel="noopener">LinkedIn</a>
       <a href="https://github.com/sdresbeck-sys" target="_blank" rel="noopener">GitHub</a>
       <a href="Seth_Dresbeck_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
     </div>
-    <div class="foot"><span>Seth Dresbeck, San Diego</span><span>Open to AI automation, workflow, and voice agent roles</span></div>
+    <div class="foot"><span>Seth Dresbeck, San Diego</span><span>Remote or San Diego</span></div>
   </div>
 </footer>
 <script src="projects.js"></script>
@@ -45,7 +45,7 @@ function render(){
   document.title=p.title+' | Seth Dresbeck';
   var paras=function(a){return a.map(function(t){return '<p>'+t+'</p>'}).join('')};
   document.getElementById('case').innerHTML=
-    '<div class="wrap"><a class="back" href="./#work">&larr; All work</a>'+
+    '<div class="wrap"><a class="back" href="./#projects">&larr; All projects</a>'+
     '<section class="case-hero"><h1 class="rise">'+p.title+'</h1><p class="lede rise" style="--d:1">'+p.short+'</p></section>'+
     '<dl class="meta"><div><dt>Company</dt><dd>'+p.company+'</dd></div><div><dt>Role</dt><dd>'+p.role+'</dd></div><div><dt>Year</dt><dd>'+p.year+'</dd></div><div><dt>Tools</dt><dd>'+p.tools+'</dd></div></dl>'+
     '<div class="story"><h2>The challenge</h2><div>'+paras(p.challenge)+'</div></div>'+

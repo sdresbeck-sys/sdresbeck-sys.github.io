@@ -44,15 +44,13 @@ img{display:block;max-width:100%}
 /* project grid */
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:64px 28px}
 .card{display:grid;gap:18px;text-decoration:none;color:inherit}
-.card .panel{position:relative;aspect-ratio:16/11;border-radius:4px;padding:32px;display:flex;flex-direction:column;justify-content:space-between;background:var(--sage);overflow:hidden;transition:transform 400ms cubic-bezier(.2,.7,.2,1)}
-.card:first-child{grid-column:1 / -1}
-.card:first-child .panel{aspect-ratio:auto;min-height:420px}
-.card:nth-child(1) .panel,.card:nth-child(4n+3) .panel,.card:nth-child(4n+4) .panel{background:var(--forest);color:var(--on-forest)}
+.card .panel{position:relative;aspect-ratio:16/9;border-radius:4px;padding:28px;display:flex;flex-direction:column;justify-content:space-between;background:var(--sage);overflow:hidden;transition:transform 400ms cubic-bezier(.2,.7,.2,1)}
+.card:nth-child(4n+1) .panel,.card:nth-child(4n+4) .panel{background:var(--forest);color:var(--on-forest)}
 .card .panel .co{font-size:14px;opacity:.75}
-.card .panel b{display:block;font:400 clamp(64px,8vw,112px)/.9 var(--serif);letter-spacing:-.02em;font-variant-numeric:lining-nums}
+.card .panel b{display:block;font:400 clamp(56px,6.4vw,88px)/.9 var(--serif);letter-spacing:-.02em;font-variant-numeric:lining-nums}
 .card .panel small{display:block;margin-top:10px;font-size:15px;opacity:.8}
 .card:hover .panel{transform:scale(.985)}
-.card h3{margin:0;font:400 28px/1.15 var(--serif);letter-spacing:-.005em}
+.card h3{margin:0;font:400 26px/1.15 var(--serif);letter-spacing:-.005em}
 .card p{margin:-10px 0 0;color:var(--muted)}
 .card .go{font-size:15px;font-weight:500;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--faint)}
 .card:hover .go{text-decoration-color:var(--ink)}
@@ -119,7 +117,6 @@ img{display:block;max-width:100%}
   .hero .intro{grid-template-columns:1fr;gap:28px;margin-top:36px}
   .hero .ctas{justify-content:flex-start}
   .grid{grid-template-columns:1fr;gap:48px}
-  .card:first-child .panel{aspect-ratio:16/11;min-height:0}
   .stats{grid-template-columns:1fr 1fr;row-gap:40px}
   .about{grid-template-columns:1fr;gap:40px}
   .meta{grid-template-columns:1fr 1fr}
@@ -140,3 +137,28 @@ img{display:block;max-width:100%}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
+
+/* resume portfolio additions */
+.hero .name-h{margin:0;font:400 clamp(56px,8.4vw,120px)/.95 var(--serif);letter-spacing:-.02em}
+.hero .title{margin:14px 0 0;font-size:20px;font-weight:500}
+.hero .summary{margin:28px 0 0;font-size:18px;color:var(--muted);max-width:38em}
+.hero .facts{display:flex;flex-wrap:wrap;gap:8px 28px;margin:28px 0 0;padding:0;list-style:none;font-size:15px;color:var(--muted)}
+.hero .facts a{color:var(--ink);text-underline-offset:4px}
+.hero .ctas{justify-content:flex-start;margin-top:32px}
+.role{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:48px;padding:40px 0;border-bottom:1px solid var(--line)}
+.role:first-of-type{padding-top:0}
+.role h3{margin:0;font:400 30px/1.1 var(--serif)}
+.role .t{margin:8px 0 0;font-weight:500}
+.role .d{margin:4px 0 0;color:var(--faint);font-size:15px}
+.role .what{margin:0 0 14px;color:var(--muted)}
+.role ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.role li{position:relative;padding-left:20px}
+.role li::before{content:"";position:absolute;left:0;top:.72em;width:8px;height:1px;background:var(--forest-2)}
+.role .more{display:inline-block;margin-top:16px;font-size:15px;font-weight:500;text-underline-offset:4px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:72px}
+.two h3{margin:0 0 16px;font:400 30px/1.1 var(--serif)}
+.edu{margin:0;padding:0;list-style:none}
+.edu li{padding:12px 0;border-bottom:1px solid var(--line)}
+.edu li:first-child{border-top:1px solid var(--line)}
+.edu span{display:block;color:var(--muted);font-size:15px}
+@media (max-width:900px){.role{grid-template-columns:1fr;gap:16px}.two{grid-template-columns:1fr;gap:48px}}
