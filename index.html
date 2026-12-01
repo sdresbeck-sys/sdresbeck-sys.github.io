@@ -3,171 +3,110 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Seth Dresbeck</title>
+<title>Seth Dresbeck | AI Workflow Designer</title>
 <meta name="description" content="Seth Dresbeck, AI Workflow Designer in San Diego. AI workflows, voice agents, and automations in production.">
-<meta property="og:title" content="Seth Dresbeck">
-<meta property="og:description" content="AI Workflow Designer in San Diego. AI workflows, voice agents, and automations in production.">
+<meta property="og:title" content="Seth Dresbeck | AI Workflow Designer">
+<meta property="og:description" content="AI workflows, voice agents, and automations in production, with the numbers to show it.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111'/%3E%3Ctext x='16' y='21.5' font-family='Arial' font-weight='700' font-size='14' fill='white' text-anchor='middle'%3ESD%3C/text%3E%3C/svg%3E">
-<style>
-:root{
-  --bg:#ffffff; --ink:#111111; --muted:#5f5f5f; --faint:#8c8c8c; --line:#e8e8e8; --link:#111111;
-  --font:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#121212; --ink:#ededed; --muted:#a3a3a3; --faint:#777777; --line:#2a2a2a; --link:#ededed; color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#121212; --ink:#ededed; --muted:#a3a3a3; --faint:#777777; --line:#2a2a2a; --link:#ededed; color-scheme:dark}
-
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--font)}
-main{max-width:640px;margin:0 auto;padding:88px max(20px,env(safe-area-inset-left,0px)) 96px}
-a{color:var(--link);text-decoration:underline;text-decoration-color:var(--faint);text-underline-offset:3px;text-decoration-thickness:1px}
-a:hover{text-decoration-color:var(--ink)}
-:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:2px}
-p{margin:0 0 16px}
-
-header h1{margin:0;font-size:16px;font-weight:600}
-header .role{margin:0;color:var(--muted)}
-.intro{margin-top:32px}
-.intro p{color:var(--ink)}
-.links{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:24px;padding:0;list-style:none}
-
-section{margin-top:72px}
-h2{margin:0 0 24px;font-size:16px;font-weight:600}
-
-.project{padding:0 0 32px;margin:0 0 32px;border-bottom:1px solid var(--line)}
-.project:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
-.project h3{margin:0;font-size:16px;font-weight:600}
-.project .where{margin:0 0 10px;color:var(--faint);font-size:15px}
-.project p{color:var(--muted)}
-.project ul{margin:0;padding:0;list-style:none}
-.project li{position:relative;padding-left:18px;margin-bottom:6px;color:var(--ink)}
-.project li::before{content:"";position:absolute;left:2px;top:.8em;width:5px;height:5px;border-radius:50%;background:var(--faint)}
-.project .more{margin:12px 0 0}
-
-.jobs{margin:0;padding:0;list-style:none}
-.jobs li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 16px;padding:10px 0;border-bottom:1px solid var(--line)}
-.jobs li:first-child{border-top:1px solid var(--line)}
-.jobs .co{font-weight:500}
-.jobs .t{grid-column:1;color:var(--muted);font-size:15px}
-.jobs time{grid-column:2;grid-row:1;color:var(--faint);font-size:15px;white-space:nowrap;font-variant-numeric:tabular-nums}
-.edu{margin-top:16px;color:var(--muted);font-size:15px}
-
-.tools{margin:0}
-.tools div{display:grid;grid-template-columns:104px minmax(0,1fr);gap:16px;padding:6px 0}
-.tools dt{color:var(--faint)}
-.tools dd{margin:0}
-
-footer{margin-top:72px;padding-top:24px;border-top:1px solid var(--line);color:var(--faint);font-size:14px}
-
-@media (max-width:520px){
-  main{padding-top:56px}
-  .jobs li{grid-template-columns:1fr}
-  .jobs time{grid-column:1;grid-row:auto}
-  .tools div{grid-template-columns:1fr;gap:0}
-}
-</style>
+<meta name="theme-color" content="#fcfbf8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231f3a2d'/%3E%3Ctext x='16' y='22' font-family='Georgia' font-size='16' fill='%23f3f1ea' text-anchor='middle'%3ESD%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main>
-<header>
-  <h1>Seth Dresbeck</h1>
-  <p class="role">AI Workflow Designer, San Diego</p>
+<header class="nav">
+  <div class="wrap">
+    <a class="name" href="./">Seth Dresbeck</a>
+    <ul>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="Seth_Dresbeck_Resume.pdf" target="_blank" rel="noopener">Resume</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
 </header>
 
-<div class="intro">
-  <p>I build AI workflows, voice agents, and automations that people use every day, and I measure whether they work.</p>
-  <p>Right now I lead AI at Cloudhands, a venture backed startup, as a founding team member. I own the workflows behind 16 consumer AI products: which models we use, the prompts and agent instructions, testing, cost, and the experience people see.</p>
-  <p>Before that I built an AI calling system for a real estate business that replaced 40 hours a week of manual cold calling.</p>
-  <ul class="links">
-    <li><a href="mailto:sdresbeck@gmail.com">sdresbeck@gmail.com</a></li>
-    <li><a href="https://www.linkedin.com/in/seth-dresbeck/" target="_blank" rel="noopener">LinkedIn</a></li>
-    <li><a href="https://github.com/sdresbeck-sys" target="_blank" rel="noopener">GitHub</a></li>
-    <li><a href="Seth_Dresbeck_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a></li>
-  </ul>
-</div>
-
-<section id="work">
-  <h2>Selected work</h2>
-
-  <article class="project">
-    <h3>AI lead calling and follow up system</h3>
-    <p class="where">Simple Sell Home Buyers, 2024 to 2026</p>
-    <p>New leads were waiting hours for a call back and going cold. I built voice and text agents that call every new lead within a minute, qualify them, book the appointment, follow up with anyone who misses the call, and log everything to the CRM. I built it alone with Vapi, Twilio, ElevenLabs, GoHighLevel, Make, and Zapier.</p>
-    <ul>
-      <li>Replaced 40 hours a week of manual cold calling</li>
-      <li>Handled 100+ calls a month, and only 5% of callers flagged it as AI</li>
-      <li>Brought cost per lead to 23% below the industry benchmark</li>
-    </ul>
-    <p class="more"><a href="conversation-design.html">Read the conversation design case study</a></p>
-  </article>
-
-  <article class="project">
-    <h3>Faster, cheaper narrated video</h3>
-    <p class="where">Cloudhands (MyFamilyStory), 2026</p>
-    <p>Our narrated video product chains five models: Claude writes the script, ElevenLabs narrates, HeyGen animates the portrait, Kling adds transitions, and ffmpeg puts it together. Users were waiting 20 minutes. I profiled every step, merged the video encodes into one pass, and added a backup request when a model stalls.</p>
-    <ul>
-      <li>Cut user wait time from 20 minutes to 7</li>
-      <li>Made the final render 12x faster, from 77.9 seconds to 6.6</li>
-      <li>Lowered video cost per clip by 25%</li>
-    </ul>
-  </article>
-
-  <article class="project">
-    <h3>Research agents that check their own facts</h3>
-    <p class="where">Cloudhands (MyFamilyStory), 2026</p>
-    <p>Agents research a town and decade, plan the scenes, and generate images of how it looked. Too many results had details from the wrong era or invented names and dates. I added an AI fact checker, code rules that block invented details, and automatic grading of every image before anyone sees it.</p>
-    <ul>
-      <li>Raised the quality pass rate from 9 of 15 to 14 of 15</li>
-    </ul>
-  </article>
-
-  <article class="project">
-    <h3>Real time AI voice interviewer</h3>
-    <p class="where">Cloudhands (MyFamilyStory), 2026</p>
-    <p>A voice interviewer that talks with people about their life, remembers earlier sessions, and lets them switch between speaking and typing. Each conversation becomes a written chapter of their story.</p>
-    <ul>
-      <li>Writes a chapter in about 7 seconds</li>
-      <li>Raised the usability score from 4.5 to 7.0 after one round of fixes</li>
-    </ul>
-  </article>
-
-  <article class="project">
-    <h3>Testing, model choice, and cost</h3>
-    <p class="where">Cloudhands (MyFamilyStory), 2026</p>
-    <p>The work that lets a small team ship 16 AI products safely. I benchmark models on real inputs before we use them, run automated tests on every release, and keep a cost report for every product.</p>
-    <ul>
-      <li>2,700+ automated tests on every release</li>
-      <li>40+ models benchmarked, plus 7 voice engines for a library of 96 custom voices</li>
-      <li>Found 2 products that were losing money on every use</li>
-    </ul>
-  </article>
+<main>
+<section class="hero">
+  <div class="wrap">
+    <h1 class="rise">AI workflows, voice agents, and automations that ship.</h1>
+    <div class="intro rise" style="--d:2">
+      <p><b>AI Workflow Designer</b> and founding team member at Cloudhands, a venture backed AI startup, where I own the AI behind 16 consumer products. Before that, I built an AI calling system that replaced 40 hours a week of cold calling.</p>
+      <div class="ctas">
+        <a class="btn fill" href="#work">View case studies</a>
+        <a class="btn line" href="mailto:sdresbeck@gmail.com">Get in touch</a>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section id="experience">
-  <h2>Experience</h2>
-  <ul class="jobs">
-    <li><span class="co">Cloudhands (MyFamilyStory)</span><time>2026 to now</time><span class="t">AI Workflow Designer, founding team</span></li>
-    <li><span class="co">Deal Source</span><time>2025 to 2026</time><span class="t">Creative Strategist and Automation Specialist</span></li>
-    <li><span class="co">Simple Sell Home Buyers</span><time>2024 to 2026</time><span class="t">Marketing Specialist and Automation Architect</span></li>
-    <li><span class="co">Mosaic Studio</span><time>2023 to 2025</time><span class="t">Content Production Manager</span></li>
-  </ul>
-  <p class="edu">B.S. Business Administration and Management, Eastern Oregon University</p>
+<section class="sec" id="work" style="padding-top:24px">
+  <div class="wrap">
+    <div class="head"><h2>Selected work</h2><span>Five case studies, 2024 to 2026</span></div>
+    <div class="grid" id="grid"></div>
+  </div>
 </section>
 
-<section id="tools">
-  <h2>Tools</h2>
-  <dl class="tools">
-    <div><dt>AI</dt><dd>Claude, Claude Code, ChatGPT, Gemini, MCP, RAG, evals</dd></div>
-    <div><dt>Voice</dt><dd>Vapi, LiveKit, Twilio, ElevenLabs</dd></div>
-    <div><dt>Automation</dt><dd>n8n, Make, Zapier, GoHighLevel, webhooks, REST APIs</dd></div>
-    <div><dt>Build</dt><dd>Python, JavaScript, SQL, PostgreSQL, Supabase, Lovable, GitHub</dd></div>
-    <div><dt>Media</dt><dd>Kling, Seedance, HeyGen, Remotion, ffmpeg</dd></div>
-  </dl>
+<section class="band">
+  <div class="wrap">
+    <div class="head"><h2>By the numbers</h2><span>From production, 2026</span></div>
+    <dl class="stats">
+      <div><dt>16</dt><dd>consumer AI products in production</dd></div>
+      <div><dt>40 hrs</dt><dd>of manual calling replaced each week</dd></div>
+      <div><dt>12x</dt><dd>faster video rendering after a pipeline rebuild</dd></div>
+      <div><dt>2,700+</dt><dd>automated tests on every release</dd></div>
+    </dl>
+  </div>
 </section>
 
-<footer>Open to AI automation, workflow, and voice agent roles. Remote or San Diego.</footer>
+<section class="sec" id="about">
+  <div class="wrap">
+    <div class="head"><h2>About</h2><span>San Diego, open to remote</span></div>
+    <div class="about">
+      <div>
+        <p class="big">I take an AI idea from a rough test to something people use every day, and I measure whether it works.</p>
+      </div>
+      <div>
+        <p>Three years building with AI across a startup, an ad agency, a real estate business, and a creative studio. I came up through marketing and video, so I care about the parts people feel: the wording, the pacing, the wait, the moment a result appears.</p>
+        <p>At Cloudhands I'm the company's AI specialist and report to the CTO. I pick and test the models, write the prompts and agent instructions, set the quality bar, and train the people who use what I build.</p>
+        <ul class="jobs">
+          <li><b>Cloudhands (MyFamilyStory)</b><time>2026 to now</time><span>AI Workflow Designer, founding team</span></li>
+          <li><b>Deal Source</b><time>2025 to 2026</time><span>Creative Strategist and Automation Specialist</span></li>
+          <li><b>Simple Sell Home Buyers</b><time>2024 to 2026</time><span>Marketing Specialist and Automation Architect</span></li>
+          <li><b>Mosaic Studio</b><time>2023 to 2025</time><span>Content Production Manager</span></li>
+        </ul>
+        <dl class="tools">
+          <div><dt>AI</dt><dd>Claude, Claude Code, ChatGPT, Gemini, MCP, RAG, evals</dd></div>
+          <div><dt>Voice</dt><dd>Vapi, LiveKit, Twilio, ElevenLabs</dd></div>
+          <div><dt>Automation</dt><dd>n8n, Make, Zapier, GoHighLevel, webhooks, REST APIs</dd></div>
+          <div><dt>Build</dt><dd>Python, JavaScript, SQL, PostgreSQL, Supabase, Lovable, GitHub</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
 </main>
+
+<footer class="contact" id="contact">
+  <div class="wrap">
+    <h2>Have AI work that needs to ship?</h2>
+    <a class="mail" href="mailto:sdresbeck@gmail.com">sdresbeck@gmail.com</a>
+    <div class="links">
+      <a href="https://www.linkedin.com/in/seth-dresbeck/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/sdresbeck-sys" target="_blank" rel="noopener">GitHub</a>
+      <a href="Seth_Dresbeck_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+    </div>
+    <div class="foot"><span>Seth Dresbeck, San Diego</span><span>Open to AI automation, workflow, and voice agent roles</span></div>
+  </div>
+</footer>
+
+<script src="projects.js"></script>
+<script>
+document.getElementById('grid').innerHTML = PROJECTS.map(function(p){
+  return '<a class="card" href="case.html#'+p.slug+'"><div class="panel"><span class="co">'+p.company+'</span><div><b>'+p.stat[0]+'</b><small>'+p.stat[1]+'</small></div></div><h3>'+p.title+'</h3><p>'+p.short+'</p><span class="go">Read case study</span></a>';
+}).join('');
+</script>
 </body>
 </html>
