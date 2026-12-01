@@ -1,16 +1,16 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Voice Agent Conversation Design | Seth Dresbeck</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;650;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
-:root{--bg:#f6f6f3;--card:#fff;--ink:#15171c;--muted:#5d626c;--line:#e3e3de;--accent:#0d6f66;--soft:rgba(13,111,102,.08);--warn:#b4542a;--warnsoft:rgba(180,84,42,.09);--chip:#eef0ec;
---display:"Schibsted Grotesk",Arial,sans-serif;--body:"Inter",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
-@media (prefers-color-scheme:dark){:root{--bg:#0f1113;--card:#16191c;--ink:#eceef0;--muted:#a2a8b1;--line:#262a2f;--accent:#5cc8bb;--soft:rgba(92,200,187,.1);--warn:#e8956b;--warnsoft:rgba(232,149,107,.12);--chip:#1d2125}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.65 var(--body);padding:0 16px}
+:root{--bg:#f2f4f6;--card:#fff;--ink:#111827;--muted:#4b5565;--line:#d8dde4;--accent:#1c3d7a;--soft:rgba(28,61,122,.08);--warn:#b4542a;--warnsoft:rgba(180,84,42,.09);--chip:#e4eaf4;
+--display:"Hanken Grotesk",system-ui,sans-serif;--body:"Hanken Grotesk",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root{--bg:#0c1322;--card:#121b2e;--ink:#e9edf3;--muted:#a6b0c0;--line:#223049;--accent:#8fb0ee;--soft:rgba(143,176,238,.12);--warn:#e8956b;--warnsoft:rgba(232,149,107,.12);--chip:#17233b}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--body);padding:0 16px}
 .wrap{max-width:980px;margin:0 auto;padding:56px 0 80px}
 a{color:var(--accent)}
-.k{font:600 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-h1{font:700 clamp(30px,5vw,44px)/1.05 var(--display);letter-spacing:-.02em;margin:10px 0 14px}
+.k{font:600 15px var(--body);color:var(--accent)}
+h1{font:800 clamp(32px,5vw,52px)/1.02 var(--display);letter-spacing:-.03em;margin:10px 0 18px}
 h2{font:650 22px/1.2 var(--display);margin:56px 0 12px}
 p{color:var(--muted);max-width:68ch;margin:0 0 12px}
 .nums{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:26px 0}
@@ -35,7 +35,7 @@ svg .e{stroke:var(--muted);stroke-width:1.3;fill:none}svg .l{font-size:9.8px;fil
 @media (max-width:700px){.nums{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.t{grid-template-columns:1fr;gap:2px}}
 </style></head><body><div class="wrap">
 <p style="margin:0 0 18px"><a href="./">&larr; Back to portfolio</a></p>
-<div class="k">Conversation design · Voice and SMS</div>
+<div class="k">Case study: voice and text conversation design</div>
 <h1>Designing an AI voice agent people would stay on the phone with</h1>
 <p>A real estate company relied on one person calling every new lead by hand, so leads waited hours and went cold. I designed and built voice and SMS agents that call every new lead within a minute, qualify them, book the appointment, and escalate to a person when the conversation needs one. The hard part was not the logic. It was making a stranger feel comfortable talking to it.</p>
 <div class="nums"><div><b>40 hrs</b><span>of manual calling replaced each week</span></div><div><b>&lt;1 min</b><span>form to first call</span></div><div><b>100+</b><span>inbound calls a month</span></div><div><b>5%</b><span>of callers flagged it as AI</span></div><div><b>23%</b><span>lower cost per lead than benchmark</span></div></div>
