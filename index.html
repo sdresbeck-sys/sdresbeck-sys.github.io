@@ -3,461 +3,171 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Seth Dresbeck | AI Workflow Designer</title>
-<meta name="description" content="Seth Dresbeck designs and ships AI workflows, voice agents, and automations. 16 consumer AI products in production.">
-<meta property="og:title" content="Seth Dresbeck | AI Workflow Designer">
-<meta property="og:description" content="AI workflows, voice agents, and automations that ship to real users, with the numbers to show it.">
-<meta property="og:image" content="https://sdresbeck-sys.github.io/thumb.jpg">
+<title>Seth Dresbeck</title>
+<meta name="description" content="Seth Dresbeck, AI Workflow Designer in San Diego. AI workflows, voice agents, and automations in production.">
+<meta property="og:title" content="Seth Dresbeck">
+<meta property="og:description" content="AI Workflow Designer in San Diego. AI workflows, voice agents, and automations in production.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231c3d7a'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='15' fill='white' text-anchor='middle'%3ESD%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111'/%3E%3Ctext x='16' y='21.5' font-family='Arial' font-weight='700' font-size='14' fill='white' text-anchor='middle'%3ESD%3C/text%3E%3C/svg%3E">
 <style>
-/* Cyanotype: the old photo process and the blueprint. Cool paper, Prussian blue ink. */
 :root{
-  --paper:#f2f4f6; --surface:#ffffff; --ink:#111827; --muted:#4b5565; --faint:#7a8494; --line:#d8dde4;
-  --blue:#1c3d7a; --blue-ink:#ffffff; --tint:#e4eaf4;
-  --sans:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
-  --ease:cubic-bezier(.2,.7,.2,1);
-  --wrap:1120px;
+  --bg:#ffffff; --ink:#111111; --muted:#5f5f5f; --faint:#8c8c8c; --line:#e8e8e8; --link:#111111;
+  --font:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --paper:#0c1322; --surface:#121b2e; --ink:#e9edf3; --muted:#a6b0c0; --faint:#77839a; --line:#223049;
-  --blue:#2f5bb0; --blue-ink:#ffffff; --tint:#17233b; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --paper:#0c1322; --surface:#121b2e; --ink:#e9edf3; --muted:#a6b0c0; --faint:#77839a; --line:#223049;
-  --blue:#2f5bb0; --blue-ink:#ffffff; --tint:#17233b; color-scheme:dark}
+  --bg:#121212; --ink:#ededed; --muted:#a3a3a3; --faint:#777777; --line:#2a2a2a; --link:#ededed; color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121212; --ink:#ededed; --muted:#a3a3a3; --faint:#777777; --line:#2a2a2a; --link:#ededed; color-scheme:dark}
 
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--sans);text-rendering:optimizeLegibility}
-img,video{display:block;max-width:100%}
-a{color:inherit}
-:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:4px}
-.wrap{max-width:var(--wrap);margin:0 auto;padding-inline:max(24px,env(safe-area-inset-left,0px))}
-.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--paper);padding:8px 12px;border-radius:6px;z-index:20}
-.skip:focus{left:12px}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--font)}
+main{max-width:640px;margin:0 auto;padding:88px max(20px,env(safe-area-inset-left,0px)) 96px}
+a{color:var(--link);text-decoration:underline;text-decoration-color:var(--faint);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{text-decoration-color:var(--ink)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:2px}
+p{margin:0 0 16px}
 
-/* top bar */
-.bar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid transparent;transition:border-color 200ms var(--ease)}
-.bar.scrolled{border-bottom-color:var(--line)}
-.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
-.mark{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:16px;letter-spacing:-.01em}
-.mark i{display:grid;place-items:center;width:30px;height:30px;border-radius:7px;background:var(--blue);color:var(--blue-ink);font:700 12.5px/1 var(--sans);font-style:normal}
-.nav{display:flex;align-items:center;gap:28px;font-size:15px;font-weight:500}
-.nav a{text-decoration:none;color:var(--muted);transition:color 150ms var(--ease)}
-.nav a:hover{color:var(--ink)}
-.btn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:999px;font:600 15px/1 var(--sans);text-decoration:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;transition:background-color 150ms var(--ease),border-color 150ms var(--ease),transform 120ms var(--ease)}
-.btn:hover{border-color:var(--ink)}
-.btn:active{transform:scale(.98)}
-.btn.solid{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.btn.solid:hover{background:var(--blue);border-color:var(--blue);color:var(--blue-ink)}
-.nav .btn{height:38px;padding:0 16px;color:var(--paper)}
-.nav .btn:hover{color:var(--blue-ink)}
+header h1{margin:0;font-size:16px;font-weight:600}
+header .role{margin:0;color:var(--muted)}
+.intro{margin-top:32px}
+.intro p{color:var(--ink)}
+.links{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:24px;padding:0;list-style:none}
 
-/* hero */
-.hero{padding:72px 0 88px}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:56px;align-items:center}
-.hero h1{margin:0;font-weight:800;font-size:clamp(42px,6.2vw,76px);line-height:.98;letter-spacing:-.035em;text-wrap:balance}
-.hero .sub{margin:24px 0 0;font-size:19px;line-height:1.55;color:var(--muted);max-width:34em;text-wrap:pretty}
-.hero .sub b{color:var(--ink);font-weight:600}
-.ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
-.proof{margin:40px 0 0;padding:0;list-style:none;display:grid;gap:0;max-width:34em;border-top:1px solid var(--line)}
-.proof li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15.5px;color:var(--muted)}
-.proof li span{color:var(--ink);font-weight:600}
+section{margin-top:72px}
+h2{margin:0 0 24px;font-size:16px;font-weight:600}
 
-/* hero plate: real input becomes real output */
-.plate{position:relative;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;gap:12px}
-.plate figure{margin:0;position:relative;border-radius:10px;overflow:hidden;background:var(--tint)}
-.plate img,.plate video{width:100%;height:100%;object-fit:cover}
-.plate .a{aspect-ratio:4/5}
-.plate .b{aspect-ratio:4/5}
-.plate .c{grid-column:1 / -1;aspect-ratio:16/8}
-.plate figcaption{position:absolute;left:10px;bottom:10px;padding:5px 9px;border-radius:6px;background:rgba(10,16,30,.72);color:#fff;font:500 12.5px/1.2 var(--sans);backdrop-filter:blur(4px)}
+.project{padding:0 0 32px;margin:0 0 32px;border-bottom:1px solid var(--line)}
+.project:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
+.project h3{margin:0;font-size:16px;font-weight:600}
+.project .where{margin:0 0 10px;color:var(--faint);font-size:15px}
+.project p{color:var(--muted)}
+.project ul{margin:0;padding:0;list-style:none}
+.project li{position:relative;padding-left:18px;margin-bottom:6px;color:var(--ink)}
+.project li::before{content:"";position:absolute;left:2px;top:.8em;width:5px;height:5px;border-radius:50%;background:var(--faint)}
+.project .more{margin:12px 0 0}
 
-/* sections */
-.sec{padding:96px 0;border-top:1px solid var(--line);scroll-margin-top:64px}
-.sh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:end;margin-bottom:48px}
-.sh h2{margin:0;font-weight:800;font-size:clamp(32px,4vw,48px);line-height:1.02;letter-spacing:-.03em}
-.sh p{margin:0;color:var(--muted);max-width:32em}
+.jobs{margin:0;padding:0;list-style:none}
+.jobs li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 16px;padding:10px 0;border-bottom:1px solid var(--line)}
+.jobs li:first-child{border-top:1px solid var(--line)}
+.jobs .co{font-weight:500}
+.jobs .t{grid-column:1;color:var(--muted);font-size:15px}
+.jobs time{grid-column:2;grid-row:1;color:var(--faint);font-size:15px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.edu{margin-top:16px;color:var(--muted);font-size:15px}
 
-/* featured case studies */
-.feat{display:grid;gap:72px}
-.case{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:start}
-.case:nth-child(2) .media{order:2}
-.media{position:relative;border-radius:12px;overflow:hidden;background:var(--tint);aspect-ratio:4/3}
-.media video,.media img{width:100%;height:100%;object-fit:cover}
-.case .org{margin:0 0 10px;font-size:15px;color:var(--faint);font-weight:500}
-.case h3{margin:0;font-weight:750;font-size:clamp(26px,2.8vw,34px);line-height:1.08;letter-spacing:-.025em;text-wrap:balance}
-.case .what{margin:16px 0 0;color:var(--muted);text-wrap:pretty}
-.built{margin:20px 0 0;padding:0;list-style:none;display:grid;gap:8px;font-size:16px}
-.built li{position:relative;padding-left:20px}
-.built li::before{content:"";position:absolute;left:0;top:.68em;width:8px;height:2px;background:var(--blue)}
-.results{margin:28px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding-top:20px;border-top:1px solid var(--line)}
-.results div{min-width:0}
-.results dt{font-weight:800;font-size:28px;line-height:1;letter-spacing:-.025em;font-variant-numeric:tabular-nums;color:var(--blue)}
-.results dd{margin:8px 0 0;font-size:14px;line-height:1.4;color:var(--muted)}
-.case .ctas{margin-top:28px}
+.tools{margin:0}
+.tools div{display:grid;grid-template-columns:104px minmax(0,1fr);gap:16px;padding:6px 0}
+.tools dt{color:var(--faint)}
+.tools dd{margin:0}
 
-/* calling system media: a call transcript, since the work is a conversation */
-.media.call{aspect-ratio:auto}
-.callcard{position:relative;min-height:100%;background:var(--blue);color:#fff;padding:clamp(20px,3vw,36px);display:flex;flex-direction:column;justify-content:space-between}
-.callcard .top{display:flex;justify-content:space-between;align-items:center;font-size:14px;opacity:.85}
-.callcard .live{display:inline-flex;align-items:center;gap:8px}
-.callcard .live::before{content:"";width:8px;height:8px;border-radius:50%;background:#7ee2a8}
-.msgs{display:grid;gap:10px;margin:18px 0}
-.msg{max-width:86%;padding:10px 14px;border-radius:14px;font-size:clamp(14px,1.4vw,16px);line-height:1.4}
-.msg.ai{background:rgba(255,255,255,.14);border-bottom-left-radius:4px}
-.msg.me{background:#fff;color:#14244a;justify-self:end;border-bottom-right-radius:4px}
-.callcard .big{font-weight:800;font-size:clamp(40px,6vw,72px);line-height:.9;letter-spacing:-.04em}
-.callcard .big small{display:block;font-size:15px;font-weight:500;letter-spacing:0;margin-top:10px;opacity:.85}
+footer{margin-top:72px;padding-top:24px;border-top:1px solid var(--line);color:var(--faint);font-size:14px}
 
-/* more work grid */
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 24px}
-.tile{all:unset;box-sizing:border-box;cursor:pointer;display:grid;gap:14px;align-content:start;min-width:0;border-radius:12px}
-.tile .th{position:relative;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:var(--tint)}
-.tile .th img,.tile .th video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 500ms var(--ease)}
-.tile:hover .th img,.tile:hover .th video{transform:scale(1.03)}
-.tile .print{position:absolute;inset:0;background:var(--blue);color:#fff;display:flex;align-items:flex-end;padding:20px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
-.tile .print.n{font-size:64px;font-weight:800;letter-spacing:-.04em;line-height:.9}
-.tile .print.q{font-size:22px;font-weight:600}
-.tile h3{margin:0;font-weight:700;font-size:19px;line-height:1.25;letter-spacing:-.01em;display:flex;justify-content:space-between;gap:12px}
-.tile h3 span{font-weight:600;font-size:14px;color:var(--blue);white-space:nowrap;padding-top:3px;font-variant-numeric:tabular-nums}
-.tile p{margin:-6px 0 0;font-size:15.5px;color:var(--muted)}
-.tile:hover h3{color:var(--blue)}
-.tile:focus-visible{outline:2px solid var(--blue);outline-offset:6px}
-
-/* process */
-.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;counter-reset:s}
-.steps li{counter-increment:s;padding-top:18px;border-top:2px solid var(--ink);min-width:0}
-.steps li::before{content:counter(s);display:block;font-weight:600;font-size:14px;color:var(--blue);margin-bottom:10px;font-variant-numeric:tabular-nums}
-.steps b{display:block;font-weight:700;font-size:20px;letter-spacing:-.01em;margin-bottom:6px}
-.steps span{display:block;font-size:15.5px;color:var(--muted)}
-
-/* films */
-.films{display:grid;grid-template-columns:1fr 1fr;gap:24px}
-.films figure{margin:0;min-width:0}
-.films video{width:100%;aspect-ratio:16/9;border-radius:10px;background:#000}
-.films figcaption{margin-top:14px;font-size:15.5px;color:var(--muted)}
-.films figcaption b{display:block;color:var(--ink);font-weight:700;font-size:18px;margin-bottom:2px}
-
-/* about */
-.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px}
-.about p{margin:0 0 16px;color:var(--muted)}
-.about p b{color:var(--ink);font-weight:600}
-.about .lead{font-size:22px;line-height:1.45;color:var(--ink);letter-spacing:-.01em}
-.jobs{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
-.jobs li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:16px 0;border-bottom:1px solid var(--line)}
-.jobs b{font-weight:650}
-.jobs span{color:var(--muted);font-size:15.5px}
-.jobs time{grid-row:1;grid-column:2;color:var(--faint);font-size:14.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
-.kit{margin:32px 0 0;display:grid;gap:0}
-.kit div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;padding:10px 0;font-size:15.5px}
-.kit dt{color:var(--faint);font-weight:500}
-.kit dd{margin:0}
-
-/* contact */
-.contact{background:var(--blue);color:#fff;padding:96px 0 40px}
-.contact h2{margin:0;font-weight:800;font-size:clamp(36px,5.4vw,68px);line-height:1;letter-spacing:-.035em;max-width:14em;text-wrap:balance}
-.contact p{margin:20px 0 0;font-size:19px;opacity:.88;max-width:34em}
-.contact .mail{display:inline-block;margin-top:36px;font-weight:700;font-size:clamp(24px,3.4vw,40px);letter-spacing:-.02em;text-decoration:none;border-bottom:2px solid rgba(255,255,255,.45);padding-bottom:4px;transition:border-color 150ms var(--ease);word-break:break-all}
-.contact .mail:hover{border-color:#fff}
-.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
-.links a{display:inline-flex;align-items:center;height:42px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.35);text-decoration:none;font-weight:600;font-size:15px;transition:background-color 150ms var(--ease)}
-.links a:hover{background:rgba(255,255,255,.12)}
-.foot{margin-top:80px;padding-top:20px;border-top:1px solid rgba(255,255,255,.2);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px;opacity:.75}
-
-/* dialog */
-dialog{border:0;padding:0;background:var(--surface);color:var(--ink);border-radius:16px;width:min(1000px,calc(100% - 32px));max-height:calc(100% - 48px);overflow:auto;box-shadow:0 40px 100px -30px rgba(5,12,30,.55)}
-dialog::backdrop{background:rgba(8,14,28,.6);backdrop-filter:blur(4px)}
-.dl{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr)}
-.dl .m{background:var(--blue);min-height:360px;position:relative}
-.dl .m img,.dl .m video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.dl .m .print{position:absolute;inset:0;display:flex;align-items:flex-end;padding:28px;color:#fff;font-weight:700;font-size:30px;line-height:1.1;letter-spacing:-.02em}
-.dl .i{padding:36px 36px 36px;display:grid;gap:18px;align-content:start}
-.dl .st{font-size:14px;font-weight:600;color:var(--blue)}
-.dl h3{margin:0;font-weight:800;font-size:32px;line-height:1.05;letter-spacing:-.025em}
-.dl .what{margin:0;color:var(--muted)}
-.dl h4{margin:6px 0 0;font-size:14px;font-weight:600;color:var(--faint)}
-.chain{list-style:none;margin:0;padding:0;display:grid;gap:0;counter-reset:c}
-.chain li{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:12px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--line);font-size:15.5px;counter-increment:c}
-.chain li::before{content:counter(c);color:var(--faint);font-size:13px;font-variant-numeric:tabular-nums}
-.chain li small{font:400 12.5px/1.3 var(--mono);color:var(--blue);text-align:right}
-.dres{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:18px}
-.dres dt{font-weight:800;font-size:26px;line-height:1;letter-spacing:-.02em;color:var(--blue);font-variant-numeric:tabular-nums}
-.dres dd{margin:6px 0 0;font-size:14px;line-height:1.4;color:var(--muted)}
-.dl .how{margin:0;font-size:15.5px;color:var(--muted)}
-.dl .how a{color:var(--blue);font-weight:600}
-.close{position:sticky;top:14px;float:right;margin:14px 14px -58px 0;z-index:5;width:44px;height:44px;border-radius:50%;border:0;background:rgba(10,16,30,.7);color:#fff;font-size:22px;line-height:1;cursor:pointer}
-.close:hover{background:rgba(10,16,30,.9)}
-
-/* motion: one load sequence in the hero, plus the dialog */
-@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-@keyframes fade{from{opacity:0}}
-.hero .r{animation:rise 700ms var(--ease) backwards;animation-delay:calc(var(--d,0) * 90ms)}
-dialog[open]{animation:rise 360ms var(--ease)}
-dialog[open]::backdrop{animation:fade 200ms var(--ease)}
-
-@media (max-width:960px){
-  .hero{padding:40px 0 64px}
-  .hero .wrap{grid-template-columns:1fr;gap:40px}
-  .sh{grid-template-columns:1fr;gap:16px;margin-bottom:36px}
-  .case{grid-template-columns:1fr;gap:28px}
-  .case:nth-child(2) .media{order:0}
-  .grid{grid-template-columns:1fr 1fr}
-  .steps{grid-template-columns:1fr 1fr;row-gap:32px}
-  .about{grid-template-columns:1fr;gap:40px}
-  .dl{grid-template-columns:1fr}
-  .dl .m{min-height:0;aspect-ratio:16/10}
-}
-@media (max-width:640px){
-  body{font-size:16.5px}
-  .wrap{padding-inline:max(16px,env(safe-area-inset-left,0px))}
-  .nav a:not(.btn){display:none}
-  .sec{padding:72px 0}
-  .proof li{grid-template-columns:64px minmax(0,1fr);gap:12px}
-  .results{grid-template-columns:1fr 1fr 1fr;gap:12px}
-  .results dt{font-size:22px}
-  .grid{grid-template-columns:1fr;gap:36px}
-  .steps{grid-template-columns:1fr}
-  .films{grid-template-columns:1fr}
-  .kit div{grid-template-columns:1fr;gap:0}
-  .dl .i{padding:24px 20px 28px}
-  .dl h3{font-size:26px}
-  .contact{padding-top:72px}
-}
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+@media (max-width:520px){
+  main{padding-top:56px}
+  .jobs li{grid-template-columns:1fr}
+  .jobs time{grid-column:1;grid-row:auto}
+  .tools div{grid-template-columns:1fr;gap:0}
 }
 </style>
 </head>
 <body>
-<a class="skip" href="#work">Skip to work</a>
-
-<header class="bar" id="bar">
-  <div class="wrap">
-    <a class="mark" href="#top" aria-label="Seth Dresbeck, back to top"><i>SD</i>Seth Dresbeck</a>
-    <nav class="nav" aria-label="Main">
-      <a href="#work">Work</a>
-      <a href="#about">About</a>
-      <a href="Seth_Dresbeck_Resume.pdf" target="_blank" rel="noopener">Resume</a>
-      <a class="btn solid" href="mailto:sdresbeck@gmail.com">Email me</a>
-    </nav>
-  </div>
+<main>
+<header>
+  <h1>Seth Dresbeck</h1>
+  <p class="role">AI Workflow Designer, San Diego</p>
 </header>
 
-<main id="top">
-<section class="hero">
-  <div class="wrap">
-    <div>
-      <h1 class="r" style="--d:0">I design AI workflows that real people use every day.</h1>
-      <p class="sub r" style="--d:1"><b>AI Workflow Designer</b> and founding team member at Cloudhands, a venture backed AI startup. I own the AI behind 16 consumer products, from model choice and prompts to testing, cost, and the screens people tap.</p>
-      <div class="ctas r" style="--d:2">
-        <a class="btn solid" href="#work">See the work</a>
-        <a class="btn" href="Seth_Dresbeck_Resume.pdf" target="_blank" rel="noopener">Download resume</a>
-      </div>
-      <ul class="proof r" style="--d:3">
-        <li><span>Now</span>16 AI products in production, 2,700+ automated tests on every release</li>
-        <li><span>Before</span>An AI calling system that replaced 40 hours a week of cold calling</li>
-        <li><span>Based</span>San Diego, open to remote</li>
-      </ul>
-    </div>
-    <div class="plate r" style="--d:2" aria-label="Three real outputs from MyFamilyStory">
-      <figure class="a"><img src="media/bring_it_back_2.jpg" alt="An old family photo restored and colorized at 4K" style="object-position:50% 22%"><figcaption>Restored portrait</figcaption></figure>
-      <figure class="b"><img src="media/era_portrait_1.jpg" alt="A period photo of an ancestor at work, made from their records" style="object-position:50% 30%"><figcaption>A scene from their life</figcaption></figure>
-      <figure class="c"><img src="media/world_frieda.jpg" alt="A researched street scene of the ancestor's town in their decade"><figcaption>Their hometown, researched and rebuilt for their decade</figcaption></figure>
-    </div>
-  </div>
+<div class="intro">
+  <p>I build AI workflows, voice agents, and automations that people use every day, and I measure whether they work.</p>
+  <p>Right now I lead AI at Cloudhands, a venture backed startup, as a founding team member. I own the workflows behind 16 consumer AI products: which models we use, the prompts and agent instructions, testing, cost, and the experience people see.</p>
+  <p>Before that I built an AI calling system for a real estate business that replaced 40 hours a week of manual cold calling.</p>
+  <ul class="links">
+    <li><a href="mailto:sdresbeck@gmail.com">sdresbeck@gmail.com</a></li>
+    <li><a href="https://www.linkedin.com/in/seth-dresbeck/" target="_blank" rel="noopener">LinkedIn</a></li>
+    <li><a href="https://github.com/sdresbeck-sys" target="_blank" rel="noopener">GitHub</a></li>
+    <li><a href="Seth_Dresbeck_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a></li>
+  </ul>
+</div>
+
+<section id="work">
+  <h2>Selected work</h2>
+
+  <article class="project">
+    <h3>AI lead calling and follow up system</h3>
+    <p class="where">Simple Sell Home Buyers, 2024 to 2026</p>
+    <p>New leads were waiting hours for a call back and going cold. I built voice and text agents that call every new lead within a minute, qualify them, book the appointment, follow up with anyone who misses the call, and log everything to the CRM. I built it alone with Vapi, Twilio, ElevenLabs, GoHighLevel, Make, and Zapier.</p>
+    <ul>
+      <li>Replaced 40 hours a week of manual cold calling</li>
+      <li>Handled 100+ calls a month, and only 5% of callers flagged it as AI</li>
+      <li>Brought cost per lead to 23% below the industry benchmark</li>
+    </ul>
+    <p class="more"><a href="conversation-design.html">Read the conversation design case study</a></p>
+  </article>
+
+  <article class="project">
+    <h3>Faster, cheaper narrated video</h3>
+    <p class="where">Cloudhands (MyFamilyStory), 2026</p>
+    <p>Our narrated video product chains five models: Claude writes the script, ElevenLabs narrates, HeyGen animates the portrait, Kling adds transitions, and ffmpeg puts it together. Users were waiting 20 minutes. I profiled every step, merged the video encodes into one pass, and added a backup request when a model stalls.</p>
+    <ul>
+      <li>Cut user wait time from 20 minutes to 7</li>
+      <li>Made the final render 12x faster, from 77.9 seconds to 6.6</li>
+      <li>Lowered video cost per clip by 25%</li>
+    </ul>
+  </article>
+
+  <article class="project">
+    <h3>Research agents that check their own facts</h3>
+    <p class="where">Cloudhands (MyFamilyStory), 2026</p>
+    <p>Agents research a town and decade, plan the scenes, and generate images of how it looked. Too many results had details from the wrong era or invented names and dates. I added an AI fact checker, code rules that block invented details, and automatic grading of every image before anyone sees it.</p>
+    <ul>
+      <li>Raised the quality pass rate from 9 of 15 to 14 of 15</li>
+    </ul>
+  </article>
+
+  <article class="project">
+    <h3>Real time AI voice interviewer</h3>
+    <p class="where">Cloudhands (MyFamilyStory), 2026</p>
+    <p>A voice interviewer that talks with people about their life, remembers earlier sessions, and lets them switch between speaking and typing. Each conversation becomes a written chapter of their story.</p>
+    <ul>
+      <li>Writes a chapter in about 7 seconds</li>
+      <li>Raised the usability score from 4.5 to 7.0 after one round of fixes</li>
+    </ul>
+  </article>
+
+  <article class="project">
+    <h3>Testing, model choice, and cost</h3>
+    <p class="where">Cloudhands (MyFamilyStory), 2026</p>
+    <p>The work that lets a small team ship 16 AI products safely. I benchmark models on real inputs before we use them, run automated tests on every release, and keep a cost report for every product.</p>
+    <ul>
+      <li>2,700+ automated tests on every release</li>
+      <li>40+ models benchmarked, plus 7 voice engines for a library of 96 custom voices</li>
+      <li>Found 2 products that were losing money on every use</li>
+    </ul>
+  </article>
 </section>
 
-<section class="sec" id="work">
-  <div class="wrap">
-    <div class="sh">
-      <h2>Featured work</h2>
-      <p>Two systems running with real users. Every image, clip, and number on this page comes from production.</p>
-    </div>
-
-    <div class="feat">
-      <article class="case">
-        <div class="media"><video autoplay muted loop playsinline preload="metadata" src="media/story.mp4" poster="media/bring_their_story_to_life_src_1.jpg" aria-label="A portrait narrating its own life story"></video></div>
-        <div>
-          <p class="org">MyFamilyStory at Cloudhands, 2026</p>
-          <h3>Old family photos that tell their own life story</h3>
-          <p class="what">The app turns a single photo and a few family records into restored portraits, narrated videos, historical scenes, custom voices, and live conversations. I lead the AI work across all 16 products as the company's only AI specialist, reporting to the CTO.</p>
-          <ul class="built">
-            <li>Chained five models into one narrated video pipeline with retries and backup requests</li>
-            <li>Benchmarked 40+ models on real uploads before picking any of them</li>
-            <li>Added automatic judges and code guards that block invented names, dates, and events</li>
-          </ul>
-          <dl class="results">
-            <div><dt>12x</dt><dd>faster final render, 77.9 s to 6.6 s</dd></div>
-            <div><dt>20 to 7</dt><dd>minutes of wait time for users</dd></div>
-            <div><dt>25%</dt><dd>lower video cost per clip</dd></div>
-          </dl>
-          <div class="ctas"><button class="btn" type="button" data-c="story">See how it works</button></div>
-        </div>
-      </article>
-
-      <article class="case">
-        <div class="media call">
-          <div class="callcard" aria-hidden="true">
-            <div class="top"><span class="live">AI call in progress</span><span>0:41</span></div>
-            <div class="msgs">
-              <div class="msg ai">Hi, is this Dana? This is Sam with Simple Sell. You just asked about an offer on your house. Is now an okay time?</div>
-              <div class="msg me">Uh, yeah, I guess. That was fast.</div>
-              <div class="msg ai">We try to be. I'll keep it quick. What has you thinking about selling?</div>
-            </div>
-            <div class="big">40 hrs<small>of cold calling replaced every week</small></div>
-          </div>
-        </div>
-        <div>
-          <p class="org">Simple Sell Home Buyers, 2024 to 2026</p>
-          <h3>An AI calling system that reaches every lead in under a minute</h3>
-          <p class="what">Leads were waiting hours for a call back and going cold. I built voice and text agents that call each new lead right away, qualify them, book the appointment, follow up with anyone who misses the call, and log everything to the CRM. I built it alone, with no engineering support.</p>
-          <ul class="built">
-            <li>Voice agents on Vapi and Twilio with ElevenLabs voices and a knowledge base for questions</li>
-            <li>Text, email, and call follow up over several days, with a hand off to a person when needed</li>
-            <li>Tuned timing, interruptions, and pronunciation against real call recordings</li>
-          </ul>
-          <dl class="results">
-            <div><dt>100+</dt><dd>calls handled each month</dd></div>
-            <div><dt>5%</dt><dd>of callers could tell it was AI</dd></div>
-            <div><dt>23%</dt><dd>lower cost per lead than benchmark</dd></div>
-          </dl>
-          <div class="ctas">
-            <a class="btn solid" href="conversation-design.html">Read the case study</a>
-            <button class="btn" type="button" data-c="calling">See the pipeline</button>
-          </div>
-        </div>
-      </article>
-    </div>
-  </div>
+<section id="experience">
+  <h2>Experience</h2>
+  <ul class="jobs">
+    <li><span class="co">Cloudhands (MyFamilyStory)</span><time>2026 to now</time><span class="t">AI Workflow Designer, founding team</span></li>
+    <li><span class="co">Deal Source</span><time>2025 to 2026</time><span class="t">Creative Strategist and Automation Specialist</span></li>
+    <li><span class="co">Simple Sell Home Buyers</span><time>2024 to 2026</time><span class="t">Marketing Specialist and Automation Architect</span></li>
+    <li><span class="co">Mosaic Studio</span><time>2023 to 2025</time><span class="t">Content Production Manager</span></li>
+  </ul>
+  <p class="edu">B.S. Business Administration and Management, Eastern Oregon University</p>
 </section>
 
-<section class="sec" id="more">
-  <div class="wrap">
-    <div class="sh">
-      <h2>More from MyFamilyStory</h2>
-      <p>Each product is its own workflow, with its own models, quality checks, and cost. Open one to see the steps.</p>
-    </div>
-    <div class="grid">
-      <button class="tile" type="button" data-c="world"><div class="th"><img src="media/world_frieda.jpg" alt="" loading="lazy"></div><h3>Historical research agents <span>14 of 15</span></h3><p>Agents research a town and decade, fact check it, render the scene, and grade the result.</p></button>
-      <button class="tile" type="button" data-c="restore"><div class="th"><img src="media/bring_it_back_2.jpg" alt="" loading="lazy" style="object-position:50% 22%"></div><h3>Photo restoration <span>~50¢ a set</span></h3><p>Any old photo, even a tiny scan, restored and colorized at 4K and checked for likeness.</p></button>
-      <button class="tile" type="button" data-c="interview"><div class="th"><div class="print q">“Where did you grow up, and what did your street sound like?”</div></div><h3>AI life story interviewer <span>7 s</span></h3><p>A real time voice interviewer that remembers past sessions and writes each one up as a chapter.</p></button>
-      <button class="tile" type="button" data-c="composite"><div class="th"><img src="media/composite_rachel.jpg" alt="" loading="lazy" style="object-position:50% 20%"></div><h3>Imagined relatives <span>0.20 to 0.47</span></h3><p>A face for an ancestor with no photo, built from the family and scored against the real parents.</p></button>
-      <button class="tile" type="button" data-c="animate"><div class="th"><video muted loop playsinline preload="none" src="media/animate.mp4" poster="media/their_world_3.jpg"></video></div><h3>Animated scenes with sound <span>−16 LUFS</span></h3><p>Still scenes turned into video, with the muddy model audio replaced by a mastered soundscape.</p></button>
-      <button class="tile" type="button" data-c="voices"><div class="th"><div class="print n">96</div></div><h3>Custom voice library <span>96 of 96</span></h3><p>Voices across US and UK accents, three ages, and eight styles, picked by blind listening.</p></button>
-      <button class="tile" type="button" data-c="era"><div class="th"><img src="media/era_portrait_1.jpg" alt="" loading="lazy" style="object-position:50% 30%"></div><h3>Scenes from their life <span>17¢</span></h3><p>A period accurate photo of an ancestor doing what their records say they did.</p></button>
-      <button class="tile" type="button" data-c="web"><div class="th"><img src="media/poster-tour.jpg" alt="" loading="lazy"></div><h3>The web app <span>103 pages</span></h3><p>Family map, tree, profiles, and onboarding designed for users over 50.</p></button>
-      <button class="tile" type="button" data-c="platform"><div class="th"><div class="print n">2,700+</div></div><h3>Testing and release <span>2,700+ tests</span></h3><p>A full rehearsal copy of the product, QA agents, and a cost report for every AI feature.</p></button>
-    </div>
-  </div>
+<section id="tools">
+  <h2>Tools</h2>
+  <dl class="tools">
+    <div><dt>AI</dt><dd>Claude, Claude Code, ChatGPT, Gemini, MCP, RAG, evals</dd></div>
+    <div><dt>Voice</dt><dd>Vapi, LiveKit, Twilio, ElevenLabs</dd></div>
+    <div><dt>Automation</dt><dd>n8n, Make, Zapier, GoHighLevel, webhooks, REST APIs</dd></div>
+    <div><dt>Build</dt><dd>Python, JavaScript, SQL, PostgreSQL, Supabase, Lovable, GitHub</dd></div>
+    <div><dt>Media</dt><dd>Kling, Seedance, HeyGen, Remotion, ffmpeg</dd></div>
+  </dl>
 </section>
 
-<section class="sec" id="process">
-  <div class="wrap">
-    <div class="sh">
-      <h2>How I work</h2>
-      <p>The same four steps for every workflow, whether it makes portraits or answers the phone.</p>
-    </div>
-    <ol class="steps">
-      <li><b>Benchmark</b><span>Race candidate models on real inputs for quality, speed, failure rate, and cost.</span></li>
-      <li><b>Prototype</b><span>Get a working flow in front of people in days, with review pages to compare results.</span></li>
-      <li><b>Measure</b><span>Score every output automatically, and block the failures that must never reach a user.</span></li>
-      <li><b>Ship and watch</b><span>Release in stages with tests, feature flags, one step rollback, and cost tracking.</span></li>
-    </ol>
-  </div>
-</section>
-
-<section class="sec" id="films">
-  <div class="wrap">
-    <div class="sh">
-      <h2>Product films</h2>
-      <p>Both made in code with Remotion, from real captures of the live app.</p>
-    </div>
-    <div class="films">
-      <figure><video controls preload="none" playsinline poster="media/poster-keepsakes.jpg" src="media/keepsakes-film.mp4"></video><figcaption><b>What you can make, 83 seconds</b>Only real product outputs. The narration was revoiced with lip sync kept within 15 ms. It runs on the live site.</figcaption></figure>
-      <figure><video controls preload="none" playsinline poster="media/poster-tour.jpg" src="media/site-tour.mp4"></video><figcaption><b>Product tour, 87 seconds</b>One 60 fps take of the live app with a 3D camera, click zooms, and motion blur.</figcaption></figure>
-    </div>
-  </div>
-</section>
-
-<section class="sec" id="about">
-  <div class="wrap about">
-    <div>
-      <h2 class="sh" style="display:block;margin:0 0 28px"><span style="display:block;font-weight:800;font-size:clamp(32px,4vw,48px);line-height:1.02;letter-spacing:-.03em">About</span></h2>
-      <p class="lead">I take an AI idea from a rough test to something customers use every day, and I measure whether it works.</p>
-      <p>Three years building with AI across a startup, an ad agency, a real estate business, and a creative studio. I came up through marketing and video, so I care about the parts people feel: the wording, the pacing, the wait, the moment a result appears.</p>
-      <p>Today I lead AI at <b>Cloudhands</b> as a founding team member. I write the prompts and agent instructions, pick and test the models, set the quality bar, and train the people who use what I build.</p>
-      <dl class="kit">
-        <div><dt>AI</dt><dd>Claude, Claude Code, ChatGPT, Gemini, MCP, RAG, evals</dd></div>
-        <div><dt>Voice</dt><dd>Vapi, LiveKit, Twilio, ElevenLabs</dd></div>
-        <div><dt>Media</dt><dd>Kling, Seedance, Nano Banana, HeyGen, Remotion, ffmpeg</dd></div>
-        <div><dt>Automation</dt><dd>n8n, Make, Zapier, GoHighLevel, webhooks, REST APIs</dd></div>
-        <div><dt>Build</dt><dd>Python, JavaScript, SQL, PostgreSQL, Supabase, Lovable, GitHub</dd></div>
-      </dl>
-    </div>
-    <div>
-      <ul class="jobs">
-        <li><b>Cloudhands (MyFamilyStory)</b><time>2026 to now</time><span>AI Workflow Designer, founding team</span></li>
-        <li><b>Deal Source</b><time>2025 to 2026</time><span>Creative Strategist and Automation Specialist</span></li>
-        <li><b>Simple Sell Home Buyers</b><time>2024 to 2026</time><span>Marketing Specialist and Automation Architect</span></li>
-        <li><b>Mosaic Studio</b><time>2023 to 2025</time><span>Content Production Manager</span></li>
-      </ul>
-      <p style="margin-top:20px">B.S. Business Administration and Management, Eastern Oregon University.</p>
-      <p><a class="btn" href="Seth_Dresbeck_Resume.pdf" target="_blank" rel="noopener">Download resume (PDF)</a></p>
-    </div>
-  </div>
-</section>
+<footer>Open to AI automation, workflow, and voice agent roles. Remote or San Diego.</footer>
 </main>
-
-<footer class="contact" id="contact">
-  <div class="wrap">
-    <h2>Building with AI and need someone who ships?</h2>
-    <p>I'm looking for AI automation, workflow, and voice agent roles. Remote or San Diego.</p>
-    <a class="mail" href="mailto:sdresbeck@gmail.com">sdresbeck@gmail.com</a>
-    <div class="links">
-      <a href="https://www.linkedin.com/in/seth-dresbeck/" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="https://github.com/sdresbeck-sys" target="_blank" rel="noopener">GitHub</a>
-      <a href="Seth_Dresbeck_Resume.pdf" target="_blank" rel="noopener">Resume</a>
-    </div>
-    <div class="foot"><span>Seth Dresbeck, San Diego</span><span>Figures are from production and test runs in 2026.</span></div>
-  </div>
-</footer>
-
-<dialog id="case" aria-labelledby="ct"><button class="close" type="button" aria-label="Close">×</button><div class="dl"><div class="m" id="cm"></div><div class="i" id="ci"></div></div></dialog>
-
-<script>
-var C={
-calling:{m:'<div class="print">Every lead called in under a minute</div>',s:'Shipped at Simple Sell Home Buyers',t:'AI lead intake and follow up',w:'Built alone to replace 40 hours a week of manual cold calling. Every lead from a Google Ads form is called in under a minute, qualified, booked, and followed up across voice, text, and email, and every outcome lands in the CRM without anyone typing it in.',c:['Ad form lead|Google Ads','Clean and route|Zapier','Create contact|GoHighLevel','Start the call|Make','Voice agent|Vapi, Twilio, ElevenLabs','Follow up|AI text and email','Booked appointment|calendar tool call'],r:[['40 hrs','of calling replaced each week'],['&lt;1 min','from form to first call'],['100+','calls a month'],['5%','of callers flagged it as AI'],['23%','lower cost per lead']],e:'Tool calls book the appointment, answer questions from a knowledge base, and write the transcript, summary, and lead status back to the CRM. An inbound agent picks up with context from earlier calls and hands off to a person when needed. <a href="conversation-design.html">Read the full conversation design.</a>'},
-restore:{m:'<img src="media/bring_it_back_2.jpg" alt="" style="object-position:50% 22%">',s:'Live',t:'Photo restoration',w:'Any old photograph, even a tiny scan, a tintype, or a painting, comes back restored, colorized, and in four new portrait versions at 4K. It is the free first result for every new user.',c:['Old photo','Repair and color|gpt-image-2.5','Four versions|Nano Banana 2.1','Likeness check|face recognition','Six images at 4K'],r:[['~50¢','AI cost per set of six'],['~90 s','upload to results'],['0.47','average face match on 49 real uploads']],e:'I chose the model chain by scoring face likeness on real uploads. The numbers showed the color step was where faces drifted most, which human review had missed.'},
-story:{m:'<video autoplay muted loop playsinline src="media/story.mp4"></video>',s:'Live',t:'Narrated life story video',w:'An ancestor’s photo tells their own life story out loud, in a matched voice, written from the family’s records.',c:['Photo and records','Write the script|Claude','Period rewrite|Claude Opus','Narration|ElevenLabs','Talking portrait|HeyGen','Transition|Kling','Finished video|ffmpeg'],r:[['12x','faster final render, 77.9 s to 6.6 s'],['20 to 7','minutes of wait time'],['25%','lower video cost per clip']],e:'I merged four video encodes into one ffmpeg pass with no visible change. If the slowest model hasn’t returned in 5 minutes, a second request races it. Code guards reject any invented name, date, or event in the script.'},
-world:{m:'<img src="media/world_frieda.jpg" alt="">',s:'Live',t:'Historical research agents',w:'Six scenes of the town where an ancestor lived, as it looked in their decade, each with its own soundscape.',c:['Place and decade','Find the place|Claude Sonnet','Plan the views|Claude Sonnet','Fact check the era|Claude Opus','Render|gpt-image-2.5','Grade and retry|Claude Sonnet','Six scenes with sound'],r:[['14 of 15','pass the quality check, up from 9'],['32 of 32','unclear place names resolved']],e:'An AI fact checker blocks details from the wrong era, and a vision model grades every image before anyone sees it. Results are cached per town and decade. “Carlsbad, 1945” now asks whether you mean California or the Czech Republic.'},
-animate:{m:'<video autoplay muted loop playsinline src="media/animate.mp4"></video>',s:'Live',t:'Animated scenes',w:'A historical scene comes alive as a short video, with the camera moving in and a layered soundscape.',c:['Scene image','Image to video|Seedance','Describe the sound|Claude Haiku','Ambience|ElevenLabs SFX','Mix and master|ffmpeg','Video with sound'],r:[['−16 LUFS','broadcast loudness, up from −27 to −31'],['3','sound designs compared in a blind test']],e:'I measured why the model’s own audio sounded muddy (32 kHz, close to mono, nothing above 6 kHz) and replaced it with a generated, mastered ambience.'},
-composite:{m:'<img src="media/composite_rachel.jpg" alt="" style="object-position:50% 20%">',s:'Live',t:'Imagined relatives',w:'For an ancestor who was never photographed, the app imagines a face from the faces of their parents and siblings.',c:['Family photos','Draw|gpt-image-2.5','Refine at 2K|Nano Banana 2.1','Score against parents|face recognition','Portrait'],r:[['0.20 to 0.47','resemblance to the real parents'],['0.70','best result'],['~50¢','per portrait']],e:'Each imagined sibling inherits a different set of features (eyes, nose, face shape, mouth), so they read as family without looking cloned.'},
-era:{m:'<img src="media/era_portrait_1.jpg" alt="" style="object-position:50% 30%">',s:'Live',t:'Scenes from their life',w:'A period accurate photograph of the ancestor doing what their records say they did.',c:['Portrait and life story','Pick the moment|Claude','Render in period|Nano Banana 2.1','Redo small faces|automatic','Photo'],r:[['0.36 to 0.41','face match'],['5 to 1','faces too small, out of 16'],['17¢','per image, 33 s']],e:''},
-web:{m:'<video autoplay muted loop playsinline src="media/site-tour.mp4"></video>',s:'Live',t:'The web app',w:'The consumer web app, built for users over 50: a family map, a family tree, a profile for each person, onboarding, and one creation flow shared by all 16 AI products.',c:['Family map|Leaflet','Tree and profiles|React','Onboarding|six free results','Creation flow|shared components','Library'],r:[['103','pages and about 250 popups mapped'],['3 of 3','onboarding rehearsals passed'],['250 KB','face model running in the browser']],e:'Uploaded portraits frame themselves around the head in the browser. An automated “harsh first time user” QA agent checks every release.'},
-interview:{m:'<div class="print">“Where did you grow up, and what did your street sound like?”</div>',s:'Live for admins',t:'AI life story interviewer',w:'A voice interviewer that talks with you in real time, remembers earlier sessions, and turns each conversation into a chapter of your memoir.',c:['Your voice','Live interview|GPT-Live-1','Memory|Postgres','Write the chapter|Claude Sonnet','Chapter in your book'],r:[['7 s','to write a chapter'],['4.5 to 7.0','usability score after one round of fixes']],e:'Audio goes straight from the browser to the voice model on a short lived key, so there is no audio server to scale. Speak or type, and switch between them at any time.'},
-voices:{m:'<div class="print" style="font-size:120px;font-weight:800;letter-spacing:-.05em">96</div>',s:'Live',t:'Custom voice library',w:'96 distinct voices across US and UK accents, three ages, men and women, and eight styles, so each ancestor can sound their age, region, and character.',c:['Voice brief','Design and clone|ElevenLabs','Clean up|Adobe Enhance','Quality and age check|Audiobox, audEERING','Sync everywhere|database, avatars, CDN','Voice picker'],r:[['96 of 96','live in one release'],['7','voice engines benchmarked']],e:'Automated scoring catches muffled audio and voices that sound the wrong age. Final picks were made on blind listening pages.'},
-platform:{m:'<div class="print" style="font-size:88px;font-weight:800;letter-spacing:-.04em">2,700+</div>',s:'Behind every release',t:'Testing and release',w:'The systems that let 16 AI products ship safely: a rehearsal copy of the product, QA agents, model benchmarks, likeness scoring, and a cost report.',c:['Benchmark models','Score by machine','Rehearse end to end','QA agent','Staged release'],r:[['2,700+','tests per release'],['12 in 2 days','prototypes moved into production'],['2','money losing products found']],e:'Rehearsal is a full local copy of the product with stand in AI services and injected failures. The cost report reads each product’s models from the code and joins live prices.'}
-};
-var dlg=document.getElementById('case'),cm=document.getElementById('cm'),ci=document.getElementById('ci'),last=null;
-function open(k){var d=C[k];if(!d)return;cm.innerHTML=d.m;
-  ci.innerHTML='<div class="st">'+d.s+'</div><h3 id="ct">'+d.t+'</h3><p class="what">'+d.w+'</p><h4>The workflow</h4><ol class="chain">'+d.c.map(function(x){var p=x.split('|');return '<li><span>'+p[0]+'</span>'+(p[1]?'<small>'+p[1]+'</small>':'<small></small>')+'</li>'}).join('')+'</ol>'+(d.r.length?'<h4>Results</h4><dl class="dres">'+d.r.map(function(r){return '<div><dt>'+r[0]+'</dt><dd>'+r[1]+'</dd></div>'}).join('')+'</dl>':'')+(d.e?'<p class="how">'+d.e+'</p>':'');
-  if(dlg.showModal){dlg.showModal()}else{dlg.setAttribute('open','')}}
-function shut(){if(dlg.open){dlg.close?dlg.close():dlg.removeAttribute('open')}}
-dlg.querySelector('.close').addEventListener('click',shut);
-dlg.addEventListener('click',function(e){if(e.target===dlg)shut()});
-dlg.addEventListener('close',function(){cm.innerHTML='';if(last)last.focus()});
-document.querySelectorAll('[data-c]').forEach(function(t){t.addEventListener('click',function(){last=t;open(t.dataset.c)})});
-
-var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-if(rm){document.querySelectorAll('video[autoplay]').forEach(function(v){v.removeAttribute('autoplay');try{v.pause()}catch(e){}})}
-else{document.querySelectorAll('.tile video').forEach(function(v){var t=v.closest('.tile');t.addEventListener('mouseenter',function(){v.play().catch(function(){})});t.addEventListener('mouseleave',function(){v.pause()})})}
-var bar=document.getElementById('bar');function sc(){bar.classList.toggle('scrolled',scrollY>8)}addEventListener('scroll',sc,{passive:true});sc();
-</script>
 </body>
 </html>
