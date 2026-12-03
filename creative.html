@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AI Ad Creative | Seth Dresbeck</title>
+<meta name="description" content="AI generated video ads written, directed, and finished by Seth Dresbeck for a YouTube and Meta ads agency running $10M+ in client ad spend.">
+<meta property="og:title" content="AI Ad Creative | Seth Dresbeck">
+<meta property="og:description" content="Short form AI video ads: concept, script, generation, and final edit.">
+<meta name="theme-color" content="#0e1511">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231f3a2d'/%3E%3Ctext x='16' y='22' font-family='Georgia' font-size='16' fill='%23f3f1ea' text-anchor='middle'%3ESD%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#0e1511; --panel:#16201a; --panel2:#1d2a22; --ink:#f1efe8; --muted:#a9b3ab; --faint:#738078; --line:#26332b;
+  --accent:#d8c9a3; --forest:#1f3a2d;
+  --serif:"Instrument Serif",Georgia,serif; --sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --wrap:1200px; --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:3px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding-inline:max(24px,env(safe-area-inset-left,0px))}
+
+.nav{position:sticky;top:0;z-index:10;background:rgba(14,21,17,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;justify-content:space-between;align-items:center;height:68px;gap:16px}
+.nav .name{font:400 26px/1 var(--serif);text-decoration:none}
+.nav ul{display:flex;gap:28px;margin:0;padding:0;list-style:none;font-size:15px}
+.nav ul a{text-decoration:none;color:var(--muted);transition:color 150ms}
+.nav ul a:hover,.nav ul a[aria-current]{color:var(--ink)}
+
+.hero{padding:96px 0 64px}
+.hero h1{margin:0;font:400 clamp(52px,8.6vw,128px)/.92 var(--serif);letter-spacing:-.02em;max-width:10em}
+.hero h1 em{font-style:italic;color:var(--accent)}
+.hero .lede{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:56px;margin-top:48px;align-items:end}
+.hero .lede p{margin:0;font-size:18px;color:var(--muted);max-width:34em}
+.hero .lede p b{color:var(--ink);font-weight:500}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:0}
+.facts div{border-top:1px solid var(--line);padding-top:14px}
+.facts dt{font:400 40px/1 var(--serif);color:var(--ink)}
+.facts dd{margin:8px 0 0;font-size:14px;color:var(--faint);line-height:1.4}
+
+.sec{padding:72px 0;border-top:1px solid var(--line)}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:24px;margin-bottom:32px}
+.head h2{margin:0;font:400 clamp(34px,4.2vw,54px)/1 var(--serif)}
+.head span{color:var(--faint);font-size:15px;max-width:30em;text-align:right}
+
+/* video tiles */
+.tile{all:unset;box-sizing:border-box;cursor:pointer;display:block;min-width:0}
+.frame{position:relative;border-radius:6px;overflow:hidden;background:var(--panel);aspect-ratio:16/9}
+.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 600ms var(--ease),opacity 300ms}
+.frame .ph{position:absolute;inset:0;display:flex;align-items:flex-end;padding:22px;background:radial-gradient(120% 90% at 20% 0%,#24382c 0%,var(--panel) 60%);font:italic 400 clamp(26px,3vw,40px)/1 var(--serif);color:var(--accent)}
+.frame .play{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(241,239,232,.92);display:grid;place-items:center;transition:transform 200ms var(--ease)}
+.frame .play svg{width:22px;height:22px;margin-left:3px;fill:#0e1511}
+.tile:hover .frame img{transform:scale(1.03)}
+.tile:hover .play{transform:scale(1.08)}
+.tile:focus-visible{outline:2px solid var(--accent);outline-offset:6px;border-radius:8px}
+.cap{margin-top:14px}
+.cap h3{margin:0;font:400 26px/1.15 var(--serif)}
+.cap p{margin:4px 0 0;font-size:15px;color:var(--muted)}
+.tag{display:inline-block;margin-bottom:8px;font-size:13px;font-weight:500;color:var(--accent)}
+
+.feature{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:40px;align-items:center}
+.feature .cap h3{font-size:clamp(34px,3.6vw,48px)}
+.feature .cap p{font-size:17px;margin-top:12px}
+
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 24px}
+.hooks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px;counter-reset:s}
+.steps li{counter-increment:s;border-top:1px solid var(--line);padding-top:16px;min-width:0}
+.steps li::before{content:counter(s);display:block;font:400 36px/1 var(--serif);color:var(--accent);margin-bottom:12px}
+.steps b{display:block;font-weight:500;margin-bottom:4px}
+.steps span{display:block;font-size:15px;color:var(--muted)}
+
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px}
+.two p{margin:0 0 16px;color:var(--muted);font-size:17px}
+.kit{margin:0}
+.kit div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.kit div:first-child{border-top:1px solid var(--line)}
+.kit dt{color:var(--faint)}
+.kit dd{margin:0}
+.proof{display:inline-block;margin-top:8px;font-size:15px;font-weight:500;text-underline-offset:4px;color:var(--accent)}
+
+.contact{padding:96px 0 40px;border-top:1px solid var(--line)}
+.contact h2{margin:0;font:400 clamp(44px,6.4vw,88px)/1 var(--serif);max-width:12em}
+.contact .mail{display:inline-block;margin-top:36px;font:400 clamp(28px,3.4vw,44px)/1.1 var(--serif);text-decoration:none;border-bottom:1px solid rgba(241,239,232,.35);padding-bottom:4px;word-break:break-word}
+.contact .mail:hover{border-color:var(--ink)}
+.contact .links{display:flex;flex-wrap:wrap;gap:24px;margin-top:32px;font-size:15px}
+.contact .links a{color:var(--muted);text-underline-offset:4px}
+.contact .links a:hover{color:var(--ink)}
+.foot{margin-top:88px;padding-top:20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--faint)}
+
+/* player */
+dialog{border:0;padding:0;background:transparent;width:min(1100px,calc(100% - 32px));max-height:calc(100% - 32px);overflow:visible}
+dialog::backdrop{background:rgba(5,9,7,.88);backdrop-filter:blur(4px)}
+.player{position:relative;background:#000;border-radius:8px;overflow:hidden;aspect-ratio:16/9;max-height:calc(100vh - 140px);margin:0 auto}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.ptitle{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:14px;color:var(--ink)}
+.ptitle b{font:400 26px/1.1 var(--serif)}
+.ptitle a{font-size:14px;color:var(--muted)}
+.close{position:absolute;top:-52px;right:0;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:22px;cursor:pointer}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.rise{animation:up 700ms var(--ease) backwards;animation-delay:calc(var(--d,0)*100ms)}
+dialog[open]{animation:up 300ms var(--ease)}
+
+@media (max-width:960px){
+  .hero{padding:64px 0 48px}
+  .hero .lede{grid-template-columns:1fr;gap:32px}
+  .feature{grid-template-columns:1fr;gap:20px}
+  .grid{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .two{grid-template-columns:1fr;gap:32px}
+  .head{flex-direction:column;gap:8px}
+  .head span{text-align:left}
+}
+@media (max-width:560px){
+  .wrap{padding-inline:max(18px,env(safe-area-inset-left,0px))}
+  .nav ul li:not(:last-child){display:none}
+  .grid,.hooks{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .facts dt{font-size:32px}
+  .kit div{grid-template-columns:1fr;gap:0}
+  .sec{padding:56px 0}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="name" href="./">Seth Dresbeck</a>
+    <ul>
+      <li><a href="./#experience">Experience</a></li>
+      <li><a href="./#projects">Projects</a></li>
+      <li><a href="creative.html" aria-current="page">Creative</a></li>
+      <li><a href="Seth_Dresbeck_Resume.pdf" target="_blank" rel="noopener">Resume</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <h1 class="rise">AI ads, from <em>brief</em> to final cut.</h1>
+    <div class="lede">
+      <p class="rise" style="--d:2">Short form video ads I wrote, directed, and finished with generative video for <b>Deal Source</b>, a YouTube and Meta ads agency running <b>$10M+ in client ad spend</b> for real estate investors. I owned each piece end to end: concept, script, hooks, prompting, generation, and the final edit.</p>
+      <dl class="facts rise" style="--d:3">
+        <div><dt>#1</dt><dd>performing ad at the agency</dd></div>
+        <div><dt>$10M+</dt><dd>client ad spend</dd></div>
+        <div><dt>30+</dt><dd>ads and variants made</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="top">
+  <div class="wrap">
+    <div class="feature">
+      <button class="tile" type="button" data-id="1edX-6OUHEseLWOxx3m00KGY_6nELuNoA" data-title="Street interview ad"><div class="frame"><span class="ph">Street interview</span><img alt="" loading="lazy"><span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span></div></button>
+      <div class="cap">
+        <span class="tag">Top performer</span>
+        <h3>Street interview ad</h3>
+        <p>A man on the street interview format, generated with Seedance and finished in DaVinci Resolve. I wrote the script, hooks, and dialogue and directed every shot. It became the agency's top performing ad, booking calls right after launch with strong comment engagement.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="work">
+  <div class="wrap">
+    <div class="head"><h2>Selected ads</h2><span>Concepts built for scroll stopping social and YouTube placements. Tap any ad to play it.</span></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="head"><h2>Hook testing</h2><span>Hook and body variants built to find the opening that holds attention, then scale the winner.</span></div>
+    <div class="hooks" id="hooks"></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="head"><h2>How I make them</h2><span>The same repeatable workflow for every brief.</span></div>
+    <ol class="steps">
+      <li><b>Brief and concept</b><span>Find the angle and the format that fits the audience and the platform.</span></li>
+      <li><b>Script and hooks</b><span>Write the dialogue and several openings to test.</span></li>
+      <li><b>Lock the look</b><span>Set characters, wardrobe, and keyframes so every clip stays consistent.</span></li>
+      <li><b>Generate</b><span>Match each shot to the model that renders it best, then iterate on prompts.</span></li>
+      <li><b>Edit and finish</b><span>Cut, pace, sound, and color in DaVinci Resolve, then ship variants.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap two">
+    <div>
+      <div class="head" style="margin-bottom:20px"><h2>Systems behind the work</h2></div>
+      <p>Good AI creative is repeatable, not lucky. I built the agency's prompt library and brand style guide, which set the visual standard for every ad, from pacing to polish.</p>
+      <p>I keep characters consistent across multi clip sequences with locked character references, and I test new image and video models as they release so each concept goes to the model that renders it best.</p>
+      <p>Today I lead AI at Cloudhands, a venture backed AI startup, where I make the ad creative for our consumer app and build the production pipelines behind it.</p>
+      <a class="proof" href="https://drive.google.com/file/d/10gOjwcIf4Bo4l8WEcsy8pDL0rIcrGQLE/view" target="_blank" rel="noopener">See the ads live in Meta's Ad Library</a>
+    </div>
+    <dl class="kit">
+      <div><dt>Video</dt><dd>Seedance, Kling, Higgsfield, Google Omni</dd></div>
+      <div><dt>Image</dt><dd>Nano Banana, keyframes and character references</dd></div>
+      <div><dt>Edit</dt><dd>DaVinci Resolve, Premiere Pro, After Effects, Remotion</dd></div>
+      <div><dt>Voice</dt><dd>ElevenLabs</dd></div>
+      <div><dt>Ads</dt><dd>Meta, YouTube, and Google, hook testing, landing pages</dd></div>
+      <div><dt>Automation</dt><dd>Claude Code, prompt libraries, APIs, ffmpeg</dd></div>
+    </dl>
+  </div>
+</section>
+</main>
+
+<footer class="contact">
+  <div class="wrap">
+    <h2>Let's make something people stop scrolling for.</h2>
+    <a class="mail" href="mailto:sdresbeck@gmail.com">sdresbeck@gmail.com</a>
+    <div class="links">
+      <a href="./">Full portfolio</a>
+      <a href="Seth_Dresbeck_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+      <a href="https://www.linkedin.com/in/seth-dresbeck/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+    <div class="foot"><span>Seth Dresbeck, San Diego</span><span>Ads made for Deal Source, 2026</span></div>
+  </div>
+</footer>
+
+<dialog id="pd" aria-label="Video player">
+  <button class="close" type="button" aria-label="Close">×</button>
+  <div class="player" id="pf"></div>
+  <div class="ptitle"><b id="pt"></b><a id="pl" target="_blank" rel="noopener">Open in Google Drive</a></div>
+</dialog>
+
+<script>
+var ADS=[
+  ["1rYXB2mktiFsqzGNjHZEEY_fXjcOSwuQC","Breaking Bad parody","Parody concept"],
+  ["1jwnm8aABjuR6ljPZZjRek5ITxuQswomv","Claymation ad","Claymation style, generated with Google Omni Flash"],
+  ["1cvf6_kY7m5ErYsypkPtMyLgZhbFLLKJu","Trivago parody","Parody concept"],
+  ["1OXmXH4vGl6fO6rBpA6lhqD1B4_HJP_ix","Podcast","Podcast clip format"],
+  ["1ZUALMDWm2j6MfI8Cd4dNZNIu0JtV8AH_","Group chat","Group chat format"],
+  ["1kfT4sO1PEB_cBhgZ-fvYV_sTio_DMpE0","Two guys","Conversation format"],
+  ["17yjKvPYDAkpefxHaQU7CED9Q2ixF8vzN","Bad leads","Problem first concept"],
+  ["1CEqfGsw6aW_bxPM41qSt8l2pGhLR6aBO","Golf","Lifestyle setting"],
+  ["15ER8HBDw07Fa_Lis-pjObn7ZX4aONth-","Animated ad","Animation"]
+];
+var HOOKS=[
+  ["1bvc-Zf5YQDeWCyyWsI0UXo89aNkHI7cN","Hook 1, Body 1"],
+  ["1d069x7XBv9xgztE3KABd7oAfLxaFeUMi","Hook 2, Body 1"],
+  ["1UFBwdqqcsjnGKzA1oQcEoKnmQOSRaeVE","Hook 4, Body 3"]
+];
+var PLAY='<span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span>';
+function tile(id,title,desc,small){
+  return '<button class="tile" type="button" data-id="'+id+'" data-title="'+title+'"><div class="frame"><span class="ph">'+title+'</span><img alt="" loading="lazy">'+PLAY+'</div><div class="cap"><h3'+(small?' style="font-size:22px"':'')+'>'+title+'</h3>'+(desc?'<p>'+desc+'</p>':'')+'</div></button>';
+}
+document.getElementById('grid').innerHTML=ADS.map(function(a){return tile(a[0],a[1],a[2])}).join('');
+document.getElementById('hooks').innerHTML=HOOKS.map(function(a){return tile(a[0],a[1],'',true)}).join('');
+
+/* Drive thumbnails when available; the typographic poster stays if not */
+document.querySelectorAll('.tile').forEach(function(t){
+  var img=t.querySelector('img');
+  img.style.opacity=0;
+  img.onload=function(){if(img.naturalWidth>40)img.style.opacity=1};
+  img.onerror=function(){img.remove()};
+  img.src='https://drive.google.com/thumbnail?id='+t.dataset.id+'&sz=w1000';
+});
+
+var d=document.getElementById('pd'),pf=document.getElementById('pf'),last=null;
+function open(t){
+  last=t;
+  pf.innerHTML='<iframe src="https://drive.google.com/file/d/'+t.dataset.id+'/preview" allow="autoplay; fullscreen" allowfullscreen title="'+t.dataset.title+'"></iframe>';
+  document.getElementById('pt').textContent=t.dataset.title;
+  document.getElementById('pl').href='https://drive.google.com/file/d/'+t.dataset.id+'/view';
+  d.showModal?d.showModal():d.setAttribute('open','');
+}
+function shut(){d.close?d.close():d.removeAttribute('open')}
+document.addEventListener('click',function(e){var t=e.target.closest('.tile');if(t)open(t)});
+d.querySelector('.close').addEventListener('click',shut);
+d.addEventListener('click',function(e){if(e.target===d)shut()});
+d.addEventListener('close',function(){pf.innerHTML='';if(last)last.focus()});
+</script>
+</body>
+</html>
