@@ -95,6 +95,13 @@ a{color:inherit}
 .contact .links a:hover{color:var(--ink)}
 .foot{margin-top:88px;padding-top:20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--faint)}
 
+.films{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.films figure{margin:0;min-width:0}
+.films video{display:block;width:100%;aspect-ratio:16/9;border-radius:6px;background:#000}
+.films figcaption{margin-top:14px}
+.films figcaption b{display:block;font:400 26px/1.15 var(--serif);font-weight:400}
+.films figcaption span{display:block;margin-top:4px;font-size:15px;color:var(--muted)}
+@media (max-width:760px){.films{grid-template-columns:1fr}}
 /* player */
 dialog{border:0;padding:0;background:transparent;width:min(1100px,calc(100% - 32px));max-height:calc(100% - 32px);overflow:visible}
 dialog::backdrop{background:rgba(5,9,7,.88);backdrop-filter:blur(4px)}
@@ -185,6 +192,16 @@ dialog[open]{animation:up 300ms var(--ease)}
   </div>
 </section>
 
+<section class="sec" id="films">
+  <div class="wrap">
+    <div class="head"><h2>Product films</h2><span>Launch films for MyFamilyStory at Cloudhands, built in code with Remotion from real captures of the live app.</span></div>
+    <div class="films">
+      <figure><video controls playsinline preload="none" poster="media/poster-keepsakes-1080.jpg" src="media/keepsakes-film-1080.mp4"></video><figcaption><b>What you can make</b><span>90 seconds. A showcase of the app's AI keepsakes using only real product outputs, with narration and motion design.</span></figcaption></figure>
+      <figure><video controls playsinline preload="none" poster="media/poster-tour-1080.jpg" src="media/site-tour-1080.mp4"></video><figcaption><b>Product tour</b><span>87 seconds. One 60 fps take of the live app with a 3D camera move, click zooms, and motion blur.</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
 <section class="sec">
   <div class="wrap">
     <div class="head"><h2>How I make them</h2><span>The same repeatable workflow for every brief.</span></div>
@@ -228,7 +245,7 @@ dialog[open]{animation:up 300ms var(--ease)}
       <a href="Seth_Dresbeck_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
       <a href="https://www.linkedin.com/in/seth-dresbeck/" target="_blank" rel="noopener">LinkedIn</a>
     </div>
-    <div class="foot"><span>Seth Dresbeck, San Diego</span><span>Ads made for Deal Source, 2026</span></div>
+    <div class="foot"><span>Seth Dresbeck, San Diego</span><span>Ads for Deal Source and films for Cloudhands, 2026</span></div>
   </div>
 </footer>
 
